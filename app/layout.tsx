@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight, Noto_Serif_Display } from "next/font/google";
+import { Inter, Inter_Tight, Noto_Serif_Display, Pinyon_Script } from "next/font/google";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { ScrollTopOnRoute } from "@/components/site/scroll-top-on-route";
@@ -30,11 +30,26 @@ const serifDisplay = Noto_Serif_Display({
   display: "swap"
 });
 
+// Cursive script face used for the signature-reveal on /the-signature.
+// Only loaded weight — the glyph set is tiny, so the extra font budget
+// is negligible.
+const script = Pinyon_Script({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-script",
+  display: "swap"
+});
+
 export const metadata: Metadata = {
   title: "THE LUXE VERSION — SHOWPIECES & MIRRORS, REDEFINED.",
   description:
     "A house of decorative showpieces and mirrors — pieces conceived as compositions.",
   metadataBase: new URL("https://theluxeversion.example"),
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png"
+  },
   openGraph: {
     title: "THE LUXE VERSION",
     description: "Showpieces & mirrors, redefined.",
@@ -44,7 +59,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${serifDisplay.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${serifDisplay.variable} ${script.variable}`}>
       <body className="font-sans bg-ink text-chalk antialiased">
         <Preloader />
         <StoreProvider>

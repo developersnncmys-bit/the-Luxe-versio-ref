@@ -48,15 +48,33 @@ export function ExclusivePiece({
           }
         >
           <Link href={`/exclusive/${piece.slug}`} aria-label={`Open ${piece.name}`} className="group block h-full w-full">
-            <SafeImage
-              src={piece.image}
-              alt={`${piece.name} — ${piece.discipline}`}
-              fallbackSeed={`exclusive-${piece.slug}`}
-              fill
-              sizes="(min-width: 768px) 50vw, 88vw"
-              quality={72}
-              className="object-cover transition-transform duration-[1600ms] ease-silk group-hover:scale-[1.04]"
-            />
+            {piece.video ? (
+              // Silent autoplay card — muted + playsInline + autoPlay is the
+              // trio iOS requires. Poster paints instantly; the mp4 (540p,
+              // audio stripped, faststart) takes over in a fraction of a
+              // second. Scales on hover like the SafeImage path.
+              <video
+                src={piece.video}
+                poster={piece.image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label={`${piece.name} — ${piece.discipline}`}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ease-silk group-hover:scale-[1.04]"
+              />
+            ) : (
+              <SafeImage
+                src={piece.image}
+                alt={`${piece.name} — ${piece.discipline}`}
+                fallbackSeed={`exclusive-${piece.slug}`}
+                fill
+                sizes="(min-width: 768px) 50vw, 88vw"
+                quality={72}
+                className="object-cover transition-transform duration-[1600ms] ease-silk group-hover:scale-[1.04]"
+              />
+            )}
           </Link>
         </motion.figure>
 

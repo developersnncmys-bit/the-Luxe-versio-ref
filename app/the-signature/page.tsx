@@ -1,31 +1,96 @@
 import type { Metadata } from "next";
+import { SignatureOpening } from "@/components/the-signature/signature-opening";
+import { SignatureIntro } from "@/components/the-signature/signature-intro";
+import {
+  SignatureSlideshow,
+  type SlideshowBeat
+} from "@/components/the-signature/signature-slideshow";
+import { SignatureEtchedTransition } from "@/components/the-signature/signature-etched-transition";
+import { SignaturePunchline } from "@/components/the-signature/signature-punchline";
+import { SignatureAssurance } from "@/components/the-signature/signature-assurance";
+import { SignatureFinale } from "@/components/the-signature/signature-finale";
 
 export const metadata: Metadata = {
   title: "The Signature — The Luxe Version",
-  description: "The Signature — coming soon."
+  description:
+    "The distinctive mark of the House — an expression of identity, artistic integrity and the savoir-faire of THE LUXE VERSION."
 };
 
-// Placeholder page for The Signature — design + content to be defined later.
-// Keep this file in place so the /the-signature route resolves and the nav
-// link doesn't 404. Replace the inner content once the client brief lands.
+// Chapter One — THE X. Three slideshow beats; each beat carries one of
+// the three body paragraphs from the brief. Image stays fixed across
+// all three beats; only the body text cycles.
+const CHAPTER_ONE: SlideshowBeat[] = [
+  {
+    body:
+      "An intrinsic element of the original identity of THE LUXE VERSION, the X finds an independent expression as the signature emblem of the House.",
+    image: "/The-signature/hero2.png",
+    imageSeed: "signature-x-1",
+    imageAlt: "The X emblem — the signature mark of the House"
+  },
+  {
+    body:
+      "Defined by the precision of its parallel lines and the interplay of intersecting forms, its distinctive geometry reflects a sensibility in which artistic expression and structural discipline coexist.",
+    image: "/images/the-signature/x-2.webp",
+    imageSeed: "signature-x-2",
+    imageAlt: "The geometry of the X — parallel lines in intersecting forms"
+  },
+  {
+    body:
+      "Unmistakable in character yet understated in its presence, the emblem embodies the artistic philosophy of the House.",
+    image: "/images/the-signature/x-3.webp",
+    imageSeed: "signature-x-3",
+    imageAlt: "The emblem in context — the quiet signature of the House"
+  }
+];
+
+// Chapter Two — ETCHED IN STONE. Three slideshow beats carrying the
+// three body paragraphs from the stone-engraving passage.
+const CHAPTER_TWO: SlideshowBeat[] = [
+  {
+    body:
+      "The heritage of Indian craftsmanship finds a contemporary expression through the exceptional savoir-faire of our chosen artisans. From the discernment exercised in the selection of materials to the precision with which every intricacy is sculpted, each creation reflects the artistic sensibility and exacting standards of the House.",
+    image: "/images/the-signature/etched-detail-1.webp",
+    imageSeed: "signature-etched-detail-1",
+    imageAlt: "The hand of the artisan — engraving in progress"
+  },
+  {
+    body:
+      "Meticulously engraved into the marble itself, the emblem is conceived not as an addition to the creation, but as an integral part of its artistic identity, respecting the inherent character of the natural stone — its organic veining, natural luminosity and individual nuances.",
+    image: "/images/the-signature/etched-detail-2.webp",
+    imageSeed: "signature-etched-detail-2",
+    imageAlt: "The natural grain of the marble — organic veining"
+  },
+  {
+    body:
+      "Subtly integrated into the creation, it carries a significance far beyond its visual presence. It is a testament to the craftsmanship, artistic intention and individuality that distinguish a creation of the House.",
+    image: "/images/the-signature/etched-detail-3.webp",
+    imageSeed: "signature-etched-detail-3",
+    imageAlt: "The final piece — the emblem subtly integrated"
+  }
+];
+
+// The Signature — Chanel Gabrielle-style editorial. WHITE backgrounds
+// for narrative sections, slideshow chapters on WHITE as pinned auto-
+// cycling beats. Content is verbatim from the client brief.
 export default function TheSignaturePage() {
   return (
-    <section className="relative flex min-h-[100svh] w-full items-center justify-center bg-ink px-6 py-24 text-chalk md:px-14 md:py-32">
-      <div className="mx-auto flex max-w-xl flex-col items-center text-center">
-        <p className="text-[10px] uppercase tracking-[0.32em] text-chalk/55 md:text-[11px]">
-          The Luxe Version
-        </p>
-        <span
-          aria-hidden
-          className="my-6 block h-px w-14 bg-chalk/40 md:my-8 md:w-20"
-        />
-        <h1 className="font-display text-[clamp(2rem,4.5vw,4rem)] font-light italic leading-[1.05] tracking-[-0.02em] text-chalk">
-          The Signature
-        </h1>
-        <p className="mt-6 font-display text-[clamp(0.9375rem,1.1vw,1.0625rem)] font-light leading-[1.75] text-chalk/70 md:mt-8">
-          A new chapter — coming soon.
-        </p>
-      </div>
-    </section>
+    <>
+      <SignatureOpening />
+      <SignatureIntro />
+      <SignatureSlideshow
+        kicker="The X — An Emblem. An Identity. A Legacy."
+        beats={CHAPTER_ONE}
+      />
+      <SignatureEtchedTransition />
+      <SignatureSlideshow
+        kicker="Etched in Stone. Rooted in Artistry."
+        beats={CHAPTER_TWO}
+        variant="dark"
+        showImage={false}
+      />
+      <SignaturePunchline />
+      <SignatureAssurance />
+      <SignatureFinale />
+    </>
   );
 }

@@ -20,6 +20,18 @@ export default function ExclusivePage() {
 
   return (
     <>
+      {/* Resource-preload the hero mp4 as part of the SSR HTML so the
+          browser begins downloading it during HTML parse — before the JS
+          bundle arrives and before React hydrates the <video> element.
+          Shaves off most of the poster-visible interval. */}
+      <link
+        rel="preload"
+        as="video"
+        href="/images/banners/Exclusive.mp4"
+        type="video/mp4"
+        // @ts-expect-error — valid HTML attribute; React 18.3+ forwards it.
+        fetchpriority="high"
+      />
       <ExclusiveHero />
       <ExclusiveIntro />
       {featured && <ExclusiveFeature piece={featured} />}

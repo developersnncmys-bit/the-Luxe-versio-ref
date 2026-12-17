@@ -1415,6 +1415,11 @@ export type ExclusivePiece = {
   leadTime: string;
   edition: string;
   image: string;
+  // Optional silent mp4 played in place of `image` on the Luxe Atelier card.
+  // Encoded 540p, no audio, +faststart so the browser can begin playback
+  // before the file has finished arriving. Falls back to `image` if
+  // omitted. See components/exclusive/exclusive-piece.tsx.
+  video?: string;
   gallery?: string[];
   price: { inr: number; usd: number };
   inspiration?: ProductInspiration;
@@ -1482,6 +1487,7 @@ export const EXCLUSIVE_PIECES: ExclusivePiece[] = [
     leadTime: "18 – 24 weeks",
     edition: "Made to order · signed",
     image: "/Exclusive/Serenite/Serenite1.png",
+    video: "/Exclusive/Serenite/Serenite.mp4",
     gallery: [
       "/Exclusive/Serenite/Serenite1.png",
       "/Exclusive/Serenite/Serenite2.png",

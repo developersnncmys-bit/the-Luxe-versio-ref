@@ -24,7 +24,12 @@ export function ExclusiveHero() {
       <motion.div style={{ y, scale }} className="absolute inset-0">
         {/* Poster PNG paints instantly on first render; the mp4 takes over
             once the browser has enough bytes. autoPlay + muted + playsInline
-            is the trio iOS requires to permit silent autoplay. */}
+            is the trio iOS requires to permit silent autoplay.
+            `fetchpriority="high"` tells the browser to download the mp4 ahead
+            of other below-the-fold assets, so the handover from poster to
+            video happens in under a second on broadband. The mp4 itself is
+            encoded with `-movflags +faststart`, so the browser can begin
+            decoding before the file has finished arriving. */}
         <video
           src="/images/banners/Exclusive.mp4"
           poster="/images/banners/Exclusive1.png"
@@ -33,6 +38,10 @@ export function ExclusiveHero() {
           loop
           playsInline
           preload="auto"
+          // React 18.3+ forwards this to the rendered <video> as
+          // `fetchpriority="high"` — the hint browsers use to pull the mp4
+          // ahead of lower-priority assets.
+          fetchPriority="high"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-ink/30" />
