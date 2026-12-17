@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { productHref, type Product } from "@/lib/content";
+import { categoryLabel, productHref, type Product } from "@/lib/content";
 
 // Single-category product grid — no chip toolbar (the current category is
 // implicit in the URL). When the grid is split around an interstitial section
@@ -88,7 +88,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
         <div className="flex flex-col items-center gap-3 text-center">
           <p className="text-[10px] uppercase tracking-[0.32em] text-chalk/55">
-            {product.category}
+            {categoryLabel(product.category)}
           </p>
           <h3 className="font-display text-[15px] font-semibold uppercase leading-[1.15] tracking-[0.005em] md:text-[16px]">
             {product.name}

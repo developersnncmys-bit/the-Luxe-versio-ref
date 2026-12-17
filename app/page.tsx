@@ -6,6 +6,7 @@ import { ChapterFilm } from "@/components/home/chapter-film";
 import { Interlude } from "@/components/home/interlude";
 import { Collection } from "@/components/home/collection";
 import { JournalTeaser } from "@/components/home/journal";
+import { AltesseFeature } from "@/components/home/altesse-feature";
 
 export default function HomePage() {
   return (
@@ -44,6 +45,7 @@ export default function HomePage() {
           />
         </div>
         <ChapterObject />
+        <AltesseFeature />
         {/* <Interlude /> */}
         <Collection />
         <JournalTeaser />

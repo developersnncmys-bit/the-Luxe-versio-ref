@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SafeImage } from "@/components/ui/safe-image";
-import { PRODUCTS, productHref } from "@/lib/content";
+import { PRODUCTS, categoryLabel, productHref } from "@/lib/content";
 import { useStore } from "./store-provider";
 
 export function SearchOverlay() {
@@ -132,7 +132,7 @@ export function SearchOverlay() {
                               />
                             </div>
                             <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-chalk/55">
-                              {p.category}
+                              {categoryLabel(p.category)}
                             </p>
                             <p className="mt-1 font-display text-[13px] font-semibold uppercase tracking-[0.02em] text-chalk">
                               {p.name}

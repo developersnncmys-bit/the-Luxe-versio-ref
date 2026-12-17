@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { PRODUCTS, productHref, type Product } from "@/lib/content";
+import { PRODUCTS, categoryLabel, productHref, type Product } from "@/lib/content";
 import { SafeImage } from "@/components/ui/safe-image";
 
 // Six hand-picked pieces for the home "Complete Collection" grid — arranged
@@ -136,7 +136,7 @@ function ProductTile({
 
   // Home tiles are framed as one representative per category, so the tile
   // heading shows the category name rather than the specific product name.
-  const tileHeading = product.category;
+  const tileHeading = categoryLabel(product.category);
   const tileImage = TILE_IMAGE_OVERRIDE[product.category] ?? product.image;
 
   return (
@@ -153,7 +153,7 @@ function ProductTile({
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-onyx">
           <SafeImage
             src={tileImage}
-            alt={product.category}
+            alt={categoryLabel(product.category)}
             fallbackSeed={`home-tile-${product.category}`}
             fill
             sizes="(min-width: 768px) 300px, 100vw"

@@ -49,6 +49,15 @@ export function categorySlug(category: Product["category"]): string {
   return category.toLowerCase().replace(/\s+/g, "-");
 }
 
+// User-facing display label for a category. Internal data keeps the raw
+// category key ("Sculptures") so URLs, filters and data relations stay
+// stable, but everywhere a category is shown to visitors it reads under its
+// House-branded name — "Sculptures" → "Object D'Exception".
+export function categoryLabel(category: Product["category"]): string {
+  if (category === "Sculptures") return "Object D'Exception";
+  return category;
+}
+
 // Canonical product URL. All product-card call sites should use this.
 // Luxe Atelier pieces live on their own route — detect them by handle and
 // return /exclusive/<slug> so cart links don't 404 against the catalogue.

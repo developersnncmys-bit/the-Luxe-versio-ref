@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { IconPlay } from "@/components/ui/icons";
 import { SafeImage } from "@/components/ui/safe-image";
-import { PRODUCTS, type Product } from "@/lib/content";
+import { PRODUCTS, categoryLabel, type Product } from "@/lib/content";
 
 // A tile in either slot can now be a video OR an image — the discriminant is `kind`.
 type MediaTile =
@@ -74,7 +74,7 @@ const BEATS: Beat[] = CATEGORY_ORDER
       kind: "image" as const,
       src: HERO_IMAGE_OVERRIDE[heroProduct.category] ?? heroProduct.image,
       alt: heroProduct.name,
-      kicker: heroProduct.category,
+      kicker: categoryLabel(heroProduct.category),
       label: heroProduct.name
     },
     inset: {
@@ -85,7 +85,7 @@ const BEATS: Beat[] = CATEGORY_ORDER
         insetProduct.image,
       alt: `${insetProduct.name} in situ`,
       kicker: "In Situ",
-      label: `In the Room · ${heroProduct.category}`
+      label: `In the Room · ${categoryLabel(heroProduct.category)}`
     }
   }));
 

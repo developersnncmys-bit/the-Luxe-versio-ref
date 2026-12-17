@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { productHref, type Product } from "@/lib/content";
+import { categoryLabel, productHref, type Product } from "@/lib/content";
 
 // "Discover Also" — related pieces rail. Kept minimal: image + name only,
 // no visible price (matches Chanel's editorial restraint).
@@ -89,7 +89,7 @@ function RelatedCard({
         </div>
 
         <p className="text-[10px] uppercase tracking-[0.32em] text-chalk/55">
-          {product.category}
+          {categoryLabel(product.category)}
         </p>
         <h3 className="mt-3 font-display text-[14px] font-semibold uppercase leading-[1.15] tracking-[0.02em] md:text-[15px]">
           {product.name}

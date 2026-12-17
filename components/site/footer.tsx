@@ -12,7 +12,7 @@ const COLUMNS = [
     links: [
       { href: "/collections/sculptures", label: "Object D'exception" },
       { href: "/le-cercle", label: "Le Cercle" },
-      { href: "/collections/objects", label: "The Complete Collection" }
+      { href: "/collections#catalog", label: "The Complete Collection" }
     ]
   },
   {

@@ -10,11 +10,13 @@ import { IconSearch, IconAccount, IconHeart, IconBag } from "@/components/ui/ico
 import { useStore } from "@/components/store/store-provider";
 import { HighContrastToggle } from "@/components/site/high-contrast-toggle";
 
-// Dark pill — second row. Vases products are reached through All Objects
-// (no dedicated vases page). Le Cercle is a separate upcoming section at
+// Dark pill — second row. "All Objects" was removed when the dedicated
+// catalog page was folded into /collections; the first-row "The Collection"
+// link now covers that entry point (its page carries the full catalog
+// section with id="catalog"). Le Cercle is a separate upcoming section at
 // its own `/le-cercle` route.
 const PRIMARY_LINKS: Array<{ href: string; label: string; tag?: string }> = [
-  { href: "/collections/objects", label: "All Objects" },
+  { href: "/collections", label: "The Collection" },
   { href: "/collections/sculptures", label: "Object D'exception" },
   { href: "/le-cercle", label: "Le Cercle" }
 ];
@@ -27,7 +29,6 @@ const COLLECTION_SUBLINKS = [
   { href: "/exclusive", label: "Luxe Atelier" },
   { href: "/edit", label: "The Edit" },
   { href: "/house", label: "The House" },
-  { href: "/collections", label: "The Collection" },
   { href: "/the-signature", label: "The Signature" },
   { href: "/the-studio", label: "The Studio" }
 ];
@@ -36,7 +37,7 @@ const COLLECTION_SUBLINKS = [
 // Mirrors PRIMARY_LINKS so the hover dropdown and the dark pill always
 // agree on what the current "section" is.
 const DROPDOWN_LINKS = [
-  { href: "/collections/objects", label: "All Objects" },
+  { href: "/collections", label: "The Collection" },
   { href: "/collections/sculptures", label: "Object D'exception" },
   { href: "/le-cercle", label: "Le Cercle" }
 ];

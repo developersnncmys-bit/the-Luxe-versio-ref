@@ -3,7 +3,7 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
-import type { Product } from "@/lib/content";
+import { categoryLabel, type Product } from "@/lib/content";
 
 type Panel = {
   key: string;
@@ -30,7 +30,7 @@ export function ProductInfo({ product }: { product: Product }) {
     {
       key: "the-collection",
       label: "The Collection",
-      body: `Part of the house's ${product.category.toLowerCase()} — a small, tightly curated group of pieces made in the studio and released each season.`
+      body: `Part of the house's ${categoryLabel(product.category)} — a small, tightly curated group of pieces made in the studio and released each season.`
     }
   ];
 

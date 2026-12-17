@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categorySlug, isExclusiveHandle, type Product } from "@/lib/content";
+import { categoryLabel, categorySlug, isExclusiveHandle, type Product } from "@/lib/content";
 
 // Minimal breadcrumb that sits just above the site footer. Chanel places it
 // there — quiet reassurance of location, never announced at the top.
@@ -15,7 +15,7 @@ export function ProductBreadcrumb({ product }: { product: Product }) {
         { label: "The House", href: "/" },
         { label: "The Collection", href: "/collections" },
         {
-          label: product.category,
+          label: categoryLabel(product.category),
           href: `/collections/${categorySlug(product.category)}`
         },
         { label: product.name, href: "" }

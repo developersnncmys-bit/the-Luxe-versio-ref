@@ -70,7 +70,7 @@ export function OrderConfirmation() {
             email. Browse the collection to begin another.
           </p>
           <Link
-            href="/collections/objects"
+            href="/collections#catalog"
             className="mt-10 text-[11px] uppercase tracking-[0.3em] text-ink underline underline-offset-[6px] decoration-ink/40 transition-colors hover:decoration-ink"
           >
             Browse the collection
@@ -178,7 +178,7 @@ export function OrderConfirmation() {
                 <span className="text-ink/50">({order.items.length})</span>
               </h2>
               <Link
-                href="/collections/objects"
+                href="/collections#catalog"
                 className="text-[11px] uppercase tracking-[0.26em] text-ink/60 underline underline-offset-[6px] decoration-ink/20 transition-colors hover:text-ink hover:decoration-ink/60"
               >
                 Buy again
@@ -307,7 +307,7 @@ export function OrderConfirmation() {
                 </button>
               )}
               <Link
-                href="/collections/objects"
+                href="/collections#catalog"
                 className={clsx(
                   "block w-full border border-ink/30 py-5 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-chalk",
                   isCancelled && "bg-ink text-chalk hover:bg-ink/90"

@@ -4,7 +4,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { motion } from "framer-motion";
 import { SafeImage } from "@/components/ui/safe-image";
-import { categorySlug, type Product } from "@/lib/content";
+import { categoryLabel, categorySlug, type Product } from "@/lib/content";
 
 // Per-category banner imagery. Drop matching files into
 // public/images/product-banners/ and they'll appear automatically; missing
@@ -33,7 +33,7 @@ export function ProductCollection({ product }: { product: Product }) {
         <div className="relative aspect-[16/10] w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto">
           <SafeImage
             src={image}
-            alt={`${product.category} collection`}
+            alt={`${categoryLabel(product.category)} collection`}
             fallbackSeed={`${product.handle}-collection`}
             fill
             sizes="100vw"
@@ -76,7 +76,7 @@ export function ProductCollection({ product }: { product: Product }) {
             </p>
 
             <h2 className="mt-5 font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-semibold uppercase leading-[1.08] tracking-[0.02em]">
-              {product.category}
+              {categoryLabel(product.category)}
             </h2>
 
             <p className="mt-6 text-[13px] leading-[1.75] text-chalk/80 md:text-[14px]">

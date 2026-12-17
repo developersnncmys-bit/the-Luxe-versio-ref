@@ -38,7 +38,7 @@ export function WishlistDrawer() {
             visits.
           </p>
           <Link
-            href="/collections/objects"
+            href="/collections#catalog"
             onClick={closeDrawer}
             className="mt-10 text-[11px] uppercase tracking-[0.28em] text-ink underline underline-offset-[6px] decoration-ink/50 transition-colors hover:decoration-ink"
           >

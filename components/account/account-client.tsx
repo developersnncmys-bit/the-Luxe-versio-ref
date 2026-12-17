@@ -176,7 +176,7 @@ function OrdersSection({
             delivery status, and receipts.
           </p>
           <Link
-            href="/collections/objects"
+            href="/collections#catalog"
             className="mt-8 inline-block text-[11px] uppercase tracking-[0.28em] text-chalk underline underline-offset-[6px] decoration-chalk/50 transition-colors hover:decoration-chalk"
           >
             {cartCount > 0 ? "Return to your bag" : "Browse the collection"}

@@ -88,7 +88,7 @@ export function CartDrawer() {
             Add a piece from the collection and it will be held here for you.
           </p>
           <Link
-            href="/collections/objects"
+            href="/collections#catalog"
             onClick={closeDrawer}
             className="mt-10 text-[11px] uppercase tracking-[0.28em] text-ink underline underline-offset-[6px] decoration-ink/50 transition-colors hover:decoration-ink"
           >

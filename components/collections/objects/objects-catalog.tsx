@@ -27,6 +27,37 @@ const CHIPS: Chip[] = [
   { id: "vases", label: "Vases", match: "Vases" }
 ];
 
+// Editorial header shown above the grid. Varies with the active chip so the
+// catalog carries the storytelling the per-category sections used to — no
+// product ever appears twice because the grid itself is the only place
+// pieces are listed.
+const CATEGORY_HEADERS: Record<
+  FilterId,
+  { number: string | null; kicker: string; title: string; intro: string }
+> = {
+  all: {
+    number: null,
+    kicker: "The House",
+    title: "The Collection",
+    intro:
+      "The art of objects. Sculpted forms and vases — patiently made by hand, kept across a lifetime."
+  },
+  sculptures: {
+    number: "01",
+    kicker: "The House",
+    title: "Sculptures",
+    intro:
+      "Carved by hand, cast with care. The form around which a room composes itself."
+  },
+  vases: {
+    number: "02",
+    kicker: "The House",
+    title: "Vases",
+    intro:
+      "Sculpture that holds. Vases thrown, blown and hand-carved — each a quiet composition."
+  }
+};
+
 export function ObjectsCatalog({ products }: { products: Product[] }) {
   const [active, setActive] = useState<FilterId>("all");
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -190,6 +221,31 @@ export function ObjectsCatalog({ products }: { products: Product[] }) {
       {/* Product grid — animates when the filter changes */}
       <section className="relative bg-ink py-20 text-chalk md:py-28">
         <div className="mx-auto max-w-editorial px-6 md:px-14">
+          {/* Editorial header — swaps per active chip. Carries the
+              per-category storytelling the old CategorySection used to. */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`header-${active}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto mb-16 flex max-w-3xl flex-col items-center text-center md:mb-24"
+            >
+              <p className="mb-8 text-[10px] uppercase tracking-[0.32em] text-chalk/55">
+                {CATEGORY_HEADERS[active].number
+                  ? `${CATEGORY_HEADERS[active].number} · ${CATEGORY_HEADERS[active].kicker}`
+                  : CATEGORY_HEADERS[active].kicker}
+              </p>
+              <h2 className="font-display text-display-md font-semibold uppercase leading-[1.02] tracking-[0.06em]">
+                {CATEGORY_HEADERS[active].title}
+              </h2>
+              <p className="mt-8 max-w-md text-[11px] uppercase leading-[1.9] tracking-[0.18em] text-chalk/80 md:mt-10 md:text-[12px]">
+                {CATEGORY_HEADERS[active].intro}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={`${active}-${activeDrawerCount}`}

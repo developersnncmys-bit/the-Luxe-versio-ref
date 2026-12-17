@@ -303,7 +303,7 @@ function EmptyBag({
         browse.
       </p>
       <Link
-        href="/collections/objects"
+        href="/collections#catalog"
         className="mt-10 text-[11px] uppercase tracking-[0.3em] text-ink underline underline-offset-[6px] decoration-ink/40 transition-colors hover:decoration-ink"
       >
         Browse the collection
