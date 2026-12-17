@@ -91,7 +91,12 @@ export function LeCercleForm() {
             edge) while the form scrolls on the right. Collapses to a single
             stacked column below md. */}
         <div className="grid grid-cols-1 gap-16 md:grid-cols-12 md:gap-12 lg:gap-20">
-          {/* ── Left column — sticky invitation copy ─────────────── */}
+          {/* ── Left column — sticky registration note ───────────────
+              Introduces the act of filling the form itself. The broader
+              invitation ("Le Cercle · An invitation to belong") already
+              lives in the hero; repeating it here would double up. This
+              column instead holds a quiet promise about discretion so
+              the form feels cared-for rather than transactional. */}
           <aside className="md:col-span-5 md:sticky md:top-32 md:self-start lg:col-span-4">
             <motion.p
               initial={{ opacity: 0, y: 14 }}
@@ -100,7 +105,7 @@ export function LeCercleForm() {
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="mb-6 text-[10px] uppercase tracking-[0.32em] text-chalk/60"
             >
-              The House
+              An Introduction
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -109,7 +114,7 @@ export function LeCercleForm() {
               transition={{ duration: 1.1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="font-display text-[clamp(2rem,3.75vw,3.25rem)] font-semibold uppercase leading-[1.05] tracking-[0.02em]"
             >
-              Le Cercle
+              Known to the House
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -118,7 +123,7 @@ export function LeCercleForm() {
               transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-7 font-display text-[clamp(1rem,1.25vw,1.2rem)] font-light italic leading-[1.6] text-chalk/85"
             >
-              An invitation to belong.
+              A few words, offered freely.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -127,9 +132,9 @@ export function LeCercleForm() {
               transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 text-[14px] leading-[1.85] text-chalk/70 md:text-[14.5px]"
             >
-              Become part of a community united by artistic sensibilities,
-              meaningful conversations and a shared appreciation of the
-              extraordinary.
+              That the House may recognise you in return. Each note is read
+              by hand and held in confidence — nothing is shared, nothing is
+              sold.
             </motion.p>
           </aside>
 

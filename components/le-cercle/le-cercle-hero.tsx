@@ -71,7 +71,7 @@ export function LeCercleHero() {
                 aria-label={`View image ${i + 1} of ${GALLERY.length}`}
                 aria-current={i === activeIndex}
                 className={clsx(
-                  "relative aspect-[4/5] w-full flex-shrink-0 overflow-hidden bg-onyx transition-all duration-500 ease-silk",
+                  "relative aspect-[3/4] w-full flex-shrink-0 overflow-hidden bg-onyx transition-all duration-500 ease-silk",
                   i === activeIndex
                     ? "opacity-100 ring-1 ring-chalk/40"
                     : "opacity-60 hover:opacity-100"
@@ -142,7 +142,7 @@ export function LeCercleHero() {
               aria-label={`View image ${i + 1} of ${GALLERY.length}`}
               aria-current={i === activeIndex}
               className={clsx(
-                "relative aspect-[4/5] w-16 flex-shrink-0 overflow-hidden bg-onyx transition-all duration-500 ease-silk",
+                "relative aspect-[3/4] w-16 flex-shrink-0 overflow-hidden bg-onyx transition-all duration-500 ease-silk",
                 i === activeIndex
                   ? "opacity-100 ring-1 ring-chalk/40"
                   : "opacity-60"
@@ -163,7 +163,7 @@ export function LeCercleHero() {
             Vertically centred in the 80svh row on desktop so it tracks
             with the main image card. */}
         <div className="flex items-center justify-start px-6 py-16 md:col-span-5 md:h-[80svh] md:px-14 md:py-0">
-          <div className="max-w-lg">
+          <div className="max-w-lg md:-translate-y-[30px]">
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -171,7 +171,7 @@ export function LeCercleHero() {
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
               className="mb-5 text-[9px] uppercase tracking-[0.28em] text-chalk/60"
             >
-              Sculpture — Object D&rsquo;Exception
+              The House
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
@@ -180,7 +180,7 @@ export function LeCercleHero() {
               transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="font-display text-display-md font-semibold uppercase leading-[1.05] tracking-[0.005em]"
             >
-              Altesse
+              Le Cercle
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -189,7 +189,7 @@ export function LeCercleHero() {
               transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 font-display text-[clamp(1rem,1.3vw,1.25rem)] font-light italic leading-[1.6] text-chalk/85"
             >
-              The regal presence of an eagle, in glass.
+              An invitation to belong.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -198,11 +198,9 @@ export function LeCercleHero() {
               transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 text-[14px] leading-[1.8] text-chalk/75 md:text-[15px]"
             >
-              Altesse captures the regal presence of an eagle in a magnificent
-              study of scale and proportion. Free-flowing, seemingly unstoppable
-              curves carry ivory, black, amber and touches of brown through the
-              glass. The finesse lies in its watchful eye, defined beak and
-              talons, and the changing light within the form.
+              Become part of a community united by artistic sensibilities,
+              meaningful conversations and a shared appreciation of the
+              extraordinary.
             </motion.p>
           </div>
         </div>
