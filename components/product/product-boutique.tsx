@@ -17,7 +17,7 @@ export function ProductBoutique() {
           className="relative aspect-[16/7] w-full overflow-hidden bg-onyx md:aspect-[21/8]"
         >
           <SafeImage
-            src="/images/new-banner/product.webp"
+            src="/images/new-banner/collection-new.png"
             alt="The house studio"
             fallbackSeed="product-boutique"
             fill

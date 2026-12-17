@@ -398,16 +398,16 @@ export function Nav() {
             </nav>
           </div>
 
-          {/* Below-wordmark row — swaps content based on hover:
-              unhovered = page links (Home, The Collection, …)
-              hovered = collection sublinks (All Objects, Sculptures, …)
-              Checkout flow always shows the category sublinks so visitors can
-              still browse mid-purchase, but never the page-level links which
-              feel out of place on a transactional page. */}
+          {/* Below-wordmark row — now always shows the page-level links
+              (Home, Luxe Atelier, The Edit, The House, The Signature, The
+              Studio). The floating pill that drops on hover covers the
+              collection sublinks (The Collection, Object D'Exception, Le
+              Cercle), so visitors always see the full page map in the dark
+              state, and gain the collection menu on hover. */}
           {!menuOpen && (
             <nav aria-label="Collections" className="hidden md:block">
               <ul className="mx-auto flex max-w-editorial items-center justify-center gap-10 px-10 py-3 lg:gap-14">
-                {(isCheckoutPage || navHovered || pathname.startsWith("/collections/") || pathname.startsWith("/exclusive") ? COLLECTION_SUBLINKS : DROPDOWN_LINKS).map((l) => {
+                {COLLECTION_SUBLINKS.map((l) => {
                   const active = isActive(l.href);
                   return (
                     <li key={l.href}>

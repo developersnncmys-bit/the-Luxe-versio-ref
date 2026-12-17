@@ -1240,19 +1240,19 @@ export const PRODUCTS: Product[] = [
     description:
       "ALTESSE captures the regal presence of an eagle in a magnificent study of scale and proportion. Its transparent wing rises like an architectural gesture, giving the silhouette striking movement. Free-flowing, seemingly unstoppable curves carry ivory, black, amber and touches of brown through the glass. The finesse lies in its watchful eye, defined beak and talons, and the changing light within the form.",
     price: { inr: 158000, usd: 1940 },
-    image: "/images/sculptures/Altesse/Altesse1.webp",
+    image: "/images/sculptures/Altesse/altesse1.png",
     aspect: "portrait",
     material: "Glass",
     body:
       "Its scale makes it a focal point, yet its transparency allows the room to breathe. From a distance, the silhouette commands attention; up close, the layers of colour invite discovery.",
     gallery: [
-      "/images/sculptures/Altesse/Altesse1.webp",
-      "/images/sculptures/Altesse/Altesse5.webp",
-      "/images/sculptures/Altesse/Altesse7.webp",
-      "/images/sculptures/Altesse/Altesse2.webp",
-      "/images/sculptures/Altesse/Altesse3.webp",
-      "/images/sculptures/Altesse/Altesse4.webp",
-      "/images/sculptures/Altesse/Altesse6.webp"
+      "/images/sculptures/Altesse/altesse1.png",
+      "/images/sculptures/Altesse/altesse2.png",
+      "/images/sculptures/Altesse/altesse3.png",
+      "/images/sculptures/Altesse/altesse4.png",
+      "/images/sculptures/Altesse/altesse5.png",
+      "/images/sculptures/Altesse/altesse6.png",
+      "/images/sculptures/Altesse/altesse7.png"
     ],
     details: [
       {
