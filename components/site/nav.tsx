@@ -10,29 +10,35 @@ import { IconSearch, IconAccount, IconHeart, IconBag } from "@/components/ui/ico
 import { useStore } from "@/components/store/store-provider";
 import { HighContrastToggle } from "@/components/site/high-contrast-toggle";
 
+// Dark pill — second row. Vases products are reached through All Objects
+// (no dedicated vases page). Le Cercle is a separate upcoming section at
+// its own `/le-cercle` route.
 const PRIMARY_LINKS: Array<{ href: string; label: string; tag?: string }> = [
-  { href: "/", label: "Home" },
-  { href: "/collections", label: "The Collection" },
-  { href: "/edit", label: "The Edit" },
-  { href: "/house", label: "The House" },
-  { href: "/the-studio", label: "The Studio" }
-];
-
-// Sits inside the floating dark panel below the wordmark — sub-taxonomy of the Objects umbrella.
-const COLLECTION_SUBLINKS = [
   { href: "/collections/objects", label: "All Objects" },
-  { href: "/collections/sculptures", label: "Sculptures" },
-  { href: "/collections/vases", label: "Vases" },
-  { href: "/exclusive", label: "Luxe Atelier" }
+  { href: "/collections/sculptures", label: "Object D'exception" },
+  { href: "/le-cercle", label: "Le Cercle" }
 ];
 
-// Sits inside a floating dark panel that drops below the navbar on hover
-const DROPDOWN_LINKS = [
+// First row sitting directly below the wordmark — now carries the top-level
+// page map: Home, The Collection, Luxe Atelier, and the three editorial
+// pages (Edit / House / Studio).
+const COLLECTION_SUBLINKS = [
   { href: "/", label: "Home" },
-  { href: "/collections", label: "The Collection" },
+  { href: "/exclusive", label: "Luxe Atelier" },
   { href: "/edit", label: "The Edit" },
   { href: "/house", label: "The House" },
+  { href: "/collections", label: "The Collection" },
+  { href: "/the-signature", label: "The Signature" },
   { href: "/the-studio", label: "The Studio" }
+];
+
+// Sits inside a floating dark panel that drops below the navbar on hover.
+// Mirrors PRIMARY_LINKS so the hover dropdown and the dark pill always
+// agree on what the current "section" is.
+const DROPDOWN_LINKS = [
+  { href: "/collections/objects", label: "All Objects" },
+  { href: "/collections/sculptures", label: "Object D'exception" },
+  { href: "/le-cercle", label: "Le Cercle" }
 ];
 
 const SECONDARY_LINKS = [

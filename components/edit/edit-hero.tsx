@@ -119,13 +119,7 @@ function SlideOne() {
       </motion.h1>
       <motion.p
         variants={fadeUp}
-        className="mt-8 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 [text-wrap:balance] md:mt-10 md:leading-[1.8]"
-      >
-        The extraordinary, seen through a different lens.
-      </motion.p>
-      <motion.p
-        variants={fadeUp}
-        className="mt-4 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:mt-5 md:leading-[1.8]"
+        className="mt-8 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:mt-10 md:leading-[1.8]"
       >
         Inspired by the interplay of art, design and the unexpected,
         THE&nbsp;EDIT brings together a considered ensemble of sculptural

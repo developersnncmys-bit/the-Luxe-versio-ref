@@ -55,10 +55,10 @@ type CategoryConfig = {
 const CATEGORIES: Record<string, CategoryConfig> = {
   sculptures: {
     filter: "Sculptures",
-    title: "Sculptures",
+    title: "Object D'exception",
     kicker: "The Collection · Objects",
     description:
-      "Hand-carved and cast forms — the piece a room turns toward first. Walnut, travertine, cast bronze, each shaped to hold a corner or an entry.",
+      "Born from the Founder's enduring fascination with la matière, this discerning selection of objects celebrates the singularity of materials, the diversity of forms and proportions, and the tactile poetry of textures.\n\nCurated with an appreciation for the rare and the remarkable, each objet embodies a certain je ne sais quoi — an indefinable allure that resonates with the artistic sensibility and aesthetic codes of the House.",
     image: "/images/banners/sculpture.png",
     mobileImage: "/Mobile-banners/Sculpture.png",
     tabletImage: "/Ipads-tabs/Sculpture.png",
@@ -95,18 +95,11 @@ const CATEGORIES: Record<string, CategoryConfig> = {
       imageAlt: "A carved sculpture in profile",
       href: "/collections/sculptures"
     },
-    related: [
-      {
-        title: "Vases",
-        image: "/images/vases/Vase-rivage/Rivage-craft.webp",
-        imageAlt: "A ceramic vessel",
-        href: "/collections/vases"
-      }
-    ]
+    related: []
   },
   vases: {
     filter: "Vases",
-    title: "Vases",
+    title: "Le Cercle",
     kicker: "The Collection · Objects",
     description:
       "Vessels in ceramic, stone and glass — sculpture that holds. Wheel-thrown, hand-blown, bronze-glazed; scaled for the console, the sideboard, the low table.",
@@ -134,7 +127,7 @@ const CATEGORIES: Record<string, CategoryConfig> = {
     },
     related: [
       {
-        title: "Sculptures",
+        title: "Object D'exception",
         image: "/images/sculptures/Majeste/Majeste.webp",
         imageAlt: "The Majesté sculpture in a lived-in setting",
         href: "/collections/sculptures"

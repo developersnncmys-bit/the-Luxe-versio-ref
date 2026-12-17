@@ -154,8 +154,8 @@ export function SearchOverlay() {
 
 function SuggestedList({ onSelect }: { onSelect: () => void }) {
   const suggestions = [
-    { label: "Sculptures", href: "/collections/sculptures" },
-    { label: "Vases", href: "/collections/vases" }
+    { label: "Object D'exception", href: "/collections/sculptures" },
+    { label: "Le Cercle", href: "/le-cercle" }
   ];
   return (
     <div>

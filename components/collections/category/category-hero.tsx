@@ -152,16 +152,25 @@ export function CategoryHero({
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl px-6 py-16 text-center md:px-14 md:py-24">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-15% 0px" }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[14px] leading-[1.8] text-chalk/80 md:text-[15px]"
-        >
-          {description}
-        </motion.p>
+      <div className="mx-auto max-w-3xl space-y-6 px-6 py-16 text-center md:space-y-7 md:px-14 md:py-24">
+        {/* Split on blank lines so multi-paragraph descriptions render as
+            separate <p> blocks rather than one run-on string. */}
+        {description.split(/\n\s*\n/).map((para, i) => (
+          <motion.p
+            key={i}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-15% 0px" }}
+            transition={{
+              duration: 1.2,
+              delay: i * 0.1,
+              ease: [0.22, 1, 0.36, 1]
+            }}
+            className="text-[14px] leading-[1.8] text-chalk/80 md:text-[15px]"
+          >
+            {para}
+          </motion.p>
+        ))}
       </div>
     </section>
   );

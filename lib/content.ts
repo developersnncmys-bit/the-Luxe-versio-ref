@@ -1461,8 +1461,50 @@ export const EXCLUSIVE_PIECES: ExclusivePiece[] = [
     }
   },
   {
-    slug: "nautile",
+    slug: "serenite",
     number: "II",
+    name: "SÉRÉNITÉ",
+    discipline: "Figurative sculpture",
+    intro: "L’élégance du silence.",
+    body:
+      "A sculptural contemplation of serenity, SÉRÉNITÉ finds its distinction in the delicate balance between spiritual expression and ornamental refinement. The intricately worked drapery, nuanced patina and discreet touches of gold accentuate the graceful disposition of the form. Every detail reveals a sensitivity to texture, proportion and artistic expression. An ode to the extraordinary beauty of inner stillness.",
+    material: "Bronze, hand-cast; chased drapery with gilt accents",
+    dimensions: "H 580 · W 420 · D 220 mm",
+    leadTime: "18 – 24 weeks",
+    edition: "Made to order · signed",
+    image: "/Exclusive/Serenite/Serenite1.png",
+    gallery: [
+      "/Exclusive/Serenite/Serenite1.png",
+      "/Exclusive/Serenite/Serenite2.png",
+      "/Exclusive/Serenite/Serenite3.png",
+      "/Exclusive/Serenite/Serenite4.png"
+    ],
+    price: { inr: 624000, usd: 7480 },
+    inspiration: {
+      eyebrow: "Why This Piece",
+      title: "La poésie du silence.",
+      reasons: [
+        {
+          label: "Drapery, worked by hand",
+          body:
+            "The folds are chased in detail — each pleat and fall shaped at the wax before casting, then refined by hand so the fabric reads as drawn rather than cast."
+        },
+        {
+          label: "A patina with weather",
+          body:
+            "The bronze is darkened by hand in successive passes, so the surface holds a nuanced warmth that shifts with the light of the room — never uniform, never flat."
+        },
+        {
+          label: "Discreet touches of gold",
+          body:
+            "Gilt accents trace only the edges that catch the eye: the hem, the clasp at the shoulder, the quiet crown of the head. The gold is the punctuation, never the sentence."
+        }
+      ]
+    }
+  },
+  {
+    slug: "nautile",
+    number: "III",
     name: "Nautile",
     discipline: "Carved form",
     intro: "A shell, held mid-furl.",
@@ -1506,7 +1548,7 @@ export const EXCLUSIVE_PIECES: ExclusivePiece[] = [
   },
   {
     slug: "cygne",
-    number: "III",
+    number: "IV",
     name: "Cygne",
     discipline: "Carved figure",
     intro: "A pair, held in white stone.",
