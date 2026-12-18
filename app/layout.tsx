@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     "A house of decorative showpieces and mirrors — pieces conceived as compositions.",
   metadataBase: new URL("https://theluxeversion.example"),
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png"
+    icon: "/fav-icon.png",
+    shortcut: "/fav-icon.png",
+    apple: "/fav-icon.png"
   },
   openGraph: {
     title: "THE LUXE VERSION",

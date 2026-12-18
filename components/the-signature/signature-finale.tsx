@@ -39,7 +39,9 @@ export function SignatureFinale() {
   const topOpacity = useTransform(scrollYProgress, [0.3, 0.55], [1, 0]);
   const topY = useTransform(scrollYProgress, [0.3, 0.55], [0, -30]);
 
-  const xScale = useTransform(scrollYProgress, [0.3, 0.6], [1, 1.35]);
+  // X no longer scales on scroll — the emblem is rendered at its final
+  // "large" size from the start so the un-scrolled and scrolled frames
+  // present it at identical scale. Only its y position shifts (see yUp).
   // Scroll-linked upward shift applied to BOTH the X and the signoff
   // cluster during the transition beat, so the whole pair rides up
   // together and sits in the upper third of the viewport in the held
@@ -81,7 +83,7 @@ export function SignatureFinale() {
 
           {/* ── Row 2 — X emblem (always centred) ───────────────────── */}
           <motion.div
-            style={{ scale: xScale, y: yUp }}
+            style={{ y: yUp }}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-10% 0px" }}
@@ -91,9 +93,9 @@ export function SignatureFinale() {
             <Image
               src="/icon.png"
               alt="The signature emblem of The Luxe Version"
-              width={128}
-              height={128}
-              className="h-[clamp(56px,6.5vw,88px)] w-auto shrink-0 object-contain opacity-90"
+              width={160}
+              height={160}
+              className="h-[clamp(76px,8.75vw,120px)] w-auto shrink-0 object-contain opacity-90"
             />
           </motion.div>
 
