@@ -54,16 +54,6 @@ export function Preloader() {
           aria-hidden
         >
           <div className="relative flex items-center justify-center">
-            {/* Subtle white halo behind the mark */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[60vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 35%, rgba(255,255,255,0) 65%)",
-                filter: "blur(40px)"
-              }}
-            />
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
