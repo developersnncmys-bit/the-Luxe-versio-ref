@@ -5,10 +5,23 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 // useEffect kept commented alongside the disabled slider interval below.
 import { useRef, useState } from "react";
 
-const SLIDES = [
+// Each slide renders as either an image (default) or a silent autoplay
+// video (when `video` is set). To switch the hero to a video later, just
+// add `video: "/path/to/file.mp4"` on the matching slide — the still at
+// `src` is then used as the video's poster so first paint is instant.
+// Encode the mp4 540p/no-audio/+faststart (same recipe as the Luxe
+// Atelier hero mp4) so playback starts within a fraction of a second.
+type Slide = {
+  src: string;
+  alt: string;
+  video?: string;
+};
+
+const SLIDES: Slide[] = [
   {
     src: "/images/new-banner/home.webp",
-    alt: "The Luxe Version — sculptural pieces composed in a quiet interior"
+    alt: "The Luxe Version — sculptural pieces composed in a quiet interior",
+    video: "/Exclusive/Serenite/Serenite.mp4"
   }
 ];
 
@@ -53,14 +66,32 @@ export function Hero() {
             transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
-            <Image
-              src={SLIDES[active].src}
-              alt={SLIDES[active].alt}
-              fill
-              priority={active === 0}
-              sizes="100vw"
-              className="object-cover"
-            />
+            {SLIDES[active].video ? (
+              // Silent autoplay video path. muted + playsInline + autoPlay
+              // is the trio iOS requires to permit autoplay. The still at
+              // `src` acts as the poster so first paint is instant while
+              // the mp4 loads (compressed 540p/no-audio/+faststart).
+              <video
+                src={SLIDES[active].video}
+                poster={SLIDES[active].src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label={SLIDES[active].alt}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : (
+              <Image
+                src={SLIDES[active].src}
+                alt={SLIDES[active].alt}
+                fill
+                priority={active === 0}
+                sizes="100vw"
+                className="object-cover"
+              />
+            )}
           </motion.div>
         </AnimatePresence>
 

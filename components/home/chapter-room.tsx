@@ -9,7 +9,7 @@ import {
 import { useEffect, useRef } from "react";
 
 const BODY_TEXT =
-  "A room is finished with a light, a mirror, a sculpted form. Over the years, only some pieces stay — the brass lamp, the arched mirror, the carved object that never dates. This is the house for those pieces. The ones you keep.";
+  "A sculpted form becomes presence. Material becomes expression. An objet d’art finds its place — and the room takes on a character of its own. This is the house of rare objects. The ones you keep.";
 
 const WORDS = BODY_TEXT.split(" ");
 

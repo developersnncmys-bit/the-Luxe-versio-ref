@@ -52,9 +52,9 @@ export function categorySlug(category: Product["category"]): string {
 // User-facing display label for a category. Internal data keeps the raw
 // category key ("Sculptures") so URLs, filters and data relations stay
 // stable, but everywhere a category is shown to visitors it reads under its
-// House-branded name — "Sculptures" → "Object D'Exception".
+// House-branded name — "Sculptures" → "Objets D'Exception".
 export function categoryLabel(category: Product["category"]): string {
-  if (category === "Sculptures") return "Object D'Exception";
+  if (category === "Sculptures") return "Objets D'Exception";
   return category;
 }
 
@@ -1002,7 +1002,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "object-enigme",
-    name: "Object — Énigme",
+    name: "Objet — Énigme",
     category: "Sculptures",
     description:
       "A study in abstraction and restraint. ÉNIGME reduces the human face to its most elemental lines, leaving expression deliberately unresolved.",

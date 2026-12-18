@@ -10,7 +10,7 @@ const COLUMNS = [
   {
     title: "Explore The House",
     links: [
-      { href: "/collections/sculptures", label: "Object D'exception" },
+      { href: "/collections/sculptures", label: "Objets D'exception" },
       { href: "/le-cercle", label: "Le Cercle" },
       { href: "/collections#catalog", label: "The Complete Collection" }
     ]

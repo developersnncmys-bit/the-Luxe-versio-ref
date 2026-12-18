@@ -55,7 +55,7 @@ type CategoryConfig = {
 const CATEGORIES: Record<string, CategoryConfig> = {
   sculptures: {
     filter: "Sculptures",
-    title: "Object D'exception",
+    title: "Objets D'exception",
     kicker: "The Collection · Objects",
     description:
       "Born from the Founder's enduring fascination with la matière, this discerning selection of objects celebrates the singularity of materials, the diversity of forms and proportions, and the tactile poetry of textures.\n\nCurated with an appreciation for the rare and the remarkable, each objet embodies a certain je ne sais quoi — an indefinable allure that resonates with the artistic sensibility and aesthetic codes of the House.",
@@ -127,7 +127,7 @@ const CATEGORIES: Record<string, CategoryConfig> = {
     },
     related: [
       {
-        title: "Object D'exception",
+        title: "Objets D'exception",
         image: "/images/sculptures/Majeste/Majeste.webp",
         imageAlt: "The Majesté sculpture in a lived-in setting",
         href: "/collections/sculptures"

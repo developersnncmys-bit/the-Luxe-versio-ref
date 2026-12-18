@@ -74,7 +74,7 @@ const BEATS: Beat[] = [
   }
 ];
 
-const SLIDE_INTERVAL_MS = 9000;
+const SLIDE_INTERVAL_MS = 6500;
 
 export function LeCercleHero() {
   const ref = useRef<HTMLElement>(null);

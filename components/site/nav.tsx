@@ -17,7 +17,7 @@ import { HighContrastToggle } from "@/components/site/high-contrast-toggle";
 // its own `/le-cercle` route.
 const PRIMARY_LINKS: Array<{ href: string; label: string; tag?: string }> = [
   { href: "/collections", label: "The Collection" },
-  { href: "/collections/sculptures", label: "Object D'exception" },
+  { href: "/collections/sculptures", label: "Objets D'exception" },
   { href: "/le-cercle", label: "Le Cercle" }
 ];
 
@@ -38,7 +38,7 @@ const COLLECTION_SUBLINKS = [
 // agree on what the current "section" is.
 const DROPDOWN_LINKS = [
   { href: "/collections", label: "The Collection" },
-  { href: "/collections/sculptures", label: "Object D'exception" },
+  { href: "/collections/sculptures", label: "Objets D'exception" },
   { href: "/le-cercle", label: "Le Cercle" }
 ];
 
@@ -60,6 +60,12 @@ export function Nav() {
   const isSignedIn = !!user;
   const isProductPage = pathname.startsWith("/collections/");
   const isExclusivePage = pathname.startsWith("/exclusive");
+  // Home hero special-case: the navbar should stand in transparently over
+  // the hero and reveal the full chrome (white bar + sublink row + the
+  // rectangular dropdown pill) only on hover. Once the viewer scrolls past
+  // the hero this flag turns off and the nav reverts to its normal dark
+  // state. `scrolled` flips at window.scrollY > 40.
+  const isHomeHero = pathname === "/" && !scrolled;
   // /exclusive/<slug> → the detail page. Treated like a product detail page:
   // no auto-opened floating dropdown over the hero.
   const isExclusiveDetailPage = pathname.startsWith("/exclusive/");
@@ -240,8 +246,14 @@ export function Nav() {
                   "border-ink/10 bg-white text-ink"
                 : scrolled
                   ? "border-chalk/10 bg-ink/75 backdrop-blur-md md:group-hover/nav:border-ink/10 md:group-hover/nav:bg-white md:group-hover/nav:text-ink md:group-hover/nav:backdrop-blur-none"
-                  : // At the top (over the hero) — solid dark bar; on md+ hover, whole strip inverts to white with dark text (Chanel-style). Gated to md+ so touch devices don't get stuck in the inverted state after a tap.
-                    "border-transparent bg-ink md:group-hover/nav:bg-white md:group-hover/nav:text-ink",
+                  : isHomeHero
+                    ? // Home hero only: fully transparent at rest so the
+                      // banner image reads cleanly behind the logo row; on
+                      // md+ hover the bar inverts to white (same as the
+                      // default dark-nav hover behaviour).
+                      "border-transparent bg-transparent md:group-hover/nav:bg-white md:group-hover/nav:text-ink"
+                    : // At the top (over the hero) — solid dark bar; on md+ hover, whole strip inverts to white with dark text (Chanel-style). Gated to md+ so touch devices don't get stuck in the inverted state after a tap.
+                      "border-transparent bg-ink md:group-hover/nav:bg-white md:group-hover/nav:text-ink",
             pastHero && !menuOpen && !navLight && "pointer-events-none opacity-0"
           )}
         >
@@ -401,11 +413,22 @@ export function Nav() {
           {/* Below-wordmark row — now always shows the page-level links
               (Home, Luxe Atelier, The Edit, The House, The Signature, The
               Studio). The floating pill that drops on hover covers the
-              collection sublinks (The Collection, Object D'Exception, Le
+              collection sublinks (The Collection, Objets D'Exception, Le
               Cercle), so visitors always see the full page map in the dark
               state, and gain the collection menu on hover. */}
           {!menuOpen && (
-            <nav aria-label="Collections" className="hidden md:block">
+            <nav
+              aria-label="Collections"
+              className={clsx(
+                "hidden",
+                // Home hero: sublinks row collapses out of view by default
+                // and re-enters only when the user hovers the header
+                // (`group-hover/nav`). `md:group-hover/nav:block` is a pure
+                // CSS trigger, so it stays in step with the bar's own
+                // background inversion that already rides the same hover.
+                isHomeHero ? "md:group-hover/nav:block" : "md:block"
+              )}
+            >
               <ul className="mx-auto flex max-w-editorial items-center justify-center gap-10 px-10 py-3 lg:gap-14">
                 {COLLECTION_SUBLINKS.map((l) => {
                   const active = isActive(l.href);
