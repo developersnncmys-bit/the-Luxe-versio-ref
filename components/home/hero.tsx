@@ -21,7 +21,7 @@ const SLIDES: Slide[] = [
   {
     src: "/images/new-banner/home.webp",
     alt: "The Luxe Version — sculptural pieces composed in a quiet interior",
-    video: "/Exclusive/Serenite/Serenite.mp4"
+    video: "/images/new-banner/Serenite-video.mp4"
   }
 ];
 
