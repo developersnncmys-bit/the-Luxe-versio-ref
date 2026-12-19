@@ -63,7 +63,7 @@ function DetailCard({
         ease: [0.22, 1, 0.36, 1]
       }}
     >
-      <div className="relative aspect-[2/1] w-full overflow-hidden bg-onyx">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-onyx">
         <SafeImage
           src={detail.image}
           alt={detail.label}

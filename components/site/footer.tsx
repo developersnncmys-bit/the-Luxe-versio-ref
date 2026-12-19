@@ -42,7 +42,7 @@ const COLUMNS = [
       { href: "/house", label: "The House" },
       { href: "/the-studio", label: "The Studio" },
       { href: "/careers", label: "Careers" },
-      { href: "/terms", label: "Terms & Conditions" },
+      { href: "/terms", label: "Legal Statement" },
       { href: "/privacy", label: "Privacy Policy" }
     ]
   }

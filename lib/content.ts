@@ -40,6 +40,12 @@ export type Product = {
   details?: ProductDetail[];
   pullQuote?: string;
   lifestyleImage?: string;
+  // Optional silent autoplay video that replaces the lifestyleImage in
+  // the pull-quote card. If set, the component renders a muted <video>
+  // instead of SafeImage and uses `lifestyleImage` as the poster so
+  // first paint is instant while the mp4 loads. Encode 540p/no-audio/
+  // +faststart (same recipe as the home + Luxe Atelier hero mp4s).
+  lifestyleVideo?: string;
   inspiration?: ProductInspiration;
 };
 
@@ -347,11 +353,12 @@ export const PRODUCTS: Product[] = [
         label: "Craft",
         body:
           "Cast in metal and hand-finished in a textured bronze patina. The surface catches light differently at every angle; every casting bears its own tonal variations — no two Ardor read exactly the same way.",
-        image: "/images/sculptures/Ardor/Ardor-craft.webp"
+        image: "/images/sculptures/Ardor/Ardor-craft.png"
       }
     ],
     pullQuote: "Momentum captured in bronze — a study in strength and resolve.",
-    lifestyleImage: "/images/sculptures/Ardor/The-Ardor1.webp",
+    lifestyleImage: "/images/sculptures/Ardor/Ardor-poster.jpg",
+    lifestyleVideo: "/images/sculptures/Ardor/Ardor.mp4",
     inspiration: {
       title: "Strength and momentum, held in bronze",
       reasons: [
@@ -1487,7 +1494,7 @@ export const EXCLUSIVE_PIECES: ExclusivePiece[] = [
     leadTime: "18 – 24 weeks",
     edition: "Made to order · signed",
     image: "/Exclusive/Serenite/Serenite1.png",
-    video: "/Exclusive/Serenite/Serenite.mp4",
+    video: "/images/new-banner/Serenite-product1.mp4",
     gallery: [
       "/Exclusive/Serenite/Serenite1.png",
       "/Exclusive/Serenite/Serenite2.png",

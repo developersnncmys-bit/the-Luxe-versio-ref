@@ -150,8 +150,8 @@ export function ProductHero({ product, ref_ }: Props) {
             // hero, narrow enough to leave the info panel visible without
             // excessive scroll.
             "md:mx-auto md:max-w-xl",
-            // Desktop (xl+): side-by-side grid, square image capped at 600.
-            "xl:col-span-6 xl:aspect-square xl:max-w-[600px] xl:self-start xl:cursor-zoom-in"
+            // Desktop (xl+): side-by-side grid, square image capped at 520.
+            "xl:col-span-6 xl:aspect-square xl:max-w-[520px] xl:self-start xl:cursor-zoom-in"
           )}
           onMouseEnter={() => setZooming(true)}
           onMouseLeave={() => setZooming(false)}
@@ -259,6 +259,19 @@ export function ProductHero({ product, ref_ }: Props) {
                 {product.material && (
                   <p className="mt-6 text-[13px] leading-[1.55] text-chalk/85">
                     {product.material}
+                  </p>
+                )}
+
+                {/* Hero-level description. Scoped to Ardor for now as a
+                    trial — if it reads well there we can lift the gate
+                    and show it on every PDP, or keep it opt-in per
+                    product via a flag on `lib/content.ts`. Uses the
+                    short `description` field (the one marketing copy
+                    writes), not the longer `body`, so the hero panel
+                    stays readable without a scroll. */}
+                {product.handle === "sculpture-ardor" && product.description && (
+                  <p className="mt-6 text-[13px] leading-[1.7] text-chalk/70 [text-wrap:pretty]">
+                    {product.description}
                   </p>
                 )}
 

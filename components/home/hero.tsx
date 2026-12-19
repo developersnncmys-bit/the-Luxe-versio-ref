@@ -21,7 +21,7 @@ const SLIDES: Slide[] = [
   {
     src: "/images/new-banner/home.webp",
     alt: "The Luxe Version — sculptural pieces composed in a quiet interior",
-    video: "Exclusive/Serenite/Serenite.mp4"
+    video: "/images/new-banner/new-video.mp4"
   }
 ];
 
@@ -53,8 +53,12 @@ export function Hero() {
       ref={ref}
       className="relative h-[100svh] w-full overflow-hidden bg-ink text-chalk grain"
     >
-      {/* Outer parallax wrapper — scroll drives y + scale for cinematic exit. */}
-      <motion.div style={{ y, scale }} className="absolute inset-0">
+      {/* Outer parallax wrapper — scroll drives y + scale for cinematic exit.
+          Top offset clears the fixed nav (h-16 mobile = 64px logo row;
+          h-20 desktop = 80px logo row + ~48px sublinks row ≈ 128px). The
+          section itself keeps bg-ink so the band above the media blends
+          seamlessly with the nav's own dark background. */}
+      <motion.div style={{ y, scale }} className="absolute inset-x-0 bottom-0 top-16 md:top-32">
         {/* Stacked slides, crossfade via AnimatePresence. No Ken-Burns zoom —
             the image holds still while it's visible. */}
         <AnimatePresence>
