@@ -54,7 +54,7 @@ export function ProductBoutique() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-15% 0px" }}
             transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            href="mailto:studio@theluxeversion.com"
+            href="/le-cercle#form"
             className="cta-outline text-chalk"
           >
             Write to the House

@@ -1,20 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-// useEffect kept commented alongside the disabled slider interval below.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-// Each slide renders as either an image (default) or a silent autoplay
-// video (when `video` is set). To switch the hero to a video later, just
-// add `video: "/path/to/file.mp4"` on the matching slide — the still at
-// `src` is then used as the video's poster so first paint is instant.
-// Encode the mp4 540p/no-audio/+faststart (same recipe as the Luxe
-// Atelier hero mp4) so playback starts within a fraction of a second.
+// The hero is a silent autoplay video. `src` is the still used as the
+// video's poster frame (instant paint while the mp4 is downloading); the
+// `video` field is the required mp4 path. Encode 540p / no audio /
+// +faststart (same recipe as the Luxe Atelier hero) so playback begins
+// in under a second even on constrained connections.
 type Slide = {
   src: string;
   alt: string;
-  video?: string;
+  video: string;
 };
 
 const SLIDES: Slide[] = [
@@ -29,6 +26,7 @@ const SLIDES: Slide[] = [
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"]
@@ -39,6 +37,20 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const [active] = useState(0);
+
+  // Some browsers — notably Safari and Chrome after a client-side
+  // navigation — don't reliably honour the `autoPlay` attribute. Calling
+  // `.play()` imperatively on mount catches those cases. The promise is
+  // swallowed because iOS throws NotAllowedError when autoplay is blocked,
+  // and there's nothing useful we can do in that case.
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    const tryPlay = () => el.play().catch(() => {});
+    tryPlay();
+    el.addEventListener("canplay", tryPlay);
+    return () => el.removeEventListener("canplay", tryPlay);
+  }, []);
 
   // Slider auto-rotation disabled for now — first slide only.
   // useEffect(() => {
@@ -70,32 +82,22 @@ export function Hero() {
             transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
-            {SLIDES[active].video ? (
-              // Silent autoplay video path. muted + playsInline + autoPlay
-              // is the trio iOS requires to permit autoplay. The still at
-              // `src` acts as the poster so first paint is instant while
-              // the mp4 loads (compressed 540p/no-audio/+faststart).
-              <video
-                src={SLIDES[active].video}
-                poster={SLIDES[active].src}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                aria-label={SLIDES[active].alt}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            ) : (
-              <Image
-                src={SLIDES[active].src}
-                alt={SLIDES[active].alt}
-                fill
-                priority={active === 0}
-                sizes="100vw"
-                className="object-cover"
-              />
-            )}
+            {/* Silent autoplay video. muted + playsInline + autoPlay is
+                the trio iOS requires to permit autoplay. The still at
+                `src` acts as the poster so first paint is instant while
+                the mp4 loads (compressed 540p/no-audio/+faststart). */}
+            <video
+              ref={videoRef}
+              src={SLIDES[active].video}
+              poster={SLIDES[active].src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label={SLIDES[active].alt}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </motion.div>
         </AnimatePresence>
 

@@ -82,7 +82,8 @@ export function LeCercleForm() {
 
   return (
     <section
-      className="relative bg-ink text-chalk"
+      id="form"
+      className="relative bg-ink text-chalk scroll-mt-24"
       aria-labelledby="le-cercle-form-heading"
     >
       <div className="mx-auto max-w-[1400px] px-6 pt-20 pb-20 md:px-10 md:pt-[10rem] md:pb-28">

@@ -44,7 +44,6 @@ export function LegalStatementLayout({
   sections: LegalSection[];
 }) {
   return (
-    <>
     <section className="relative bg-white pb-32 pt-40 text-ink md:pb-40 md:pt-52">
       <div className="mx-auto max-w-editorial px-6 md:px-14 lg:px-20">
         {/* ── Page title ─────────────────────────────────────────── */}
@@ -105,17 +104,6 @@ export function LegalStatementLayout({
         </div>
       </div>
     </section>
-
-    {/* Transition strip to the dark footer. The site's footer has a
-        ~pt-16/pt-24 of bg-ink above the parallax CLIENT CARE strip —
-        which reads as a hard "black peak" when the page above is white.
-        This gradient smoothly fades white → ink so the hand-off between
-        the legal content and the footer looks intentional, not jarring. */}
-    <div
-      aria-hidden
-      className="h-20 w-full bg-gradient-to-b from-white to-ink md:h-28"
-    />
-    </>
   );
 }
 

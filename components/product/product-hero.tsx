@@ -323,7 +323,7 @@ export function ProductHero({ product, ref_ }: Props) {
                 <p className="mt-8 text-[11px] text-chalk/40">
                   *MRP (inclusive of all taxes).{" "}
                   <a
-                    href="#product-info"
+                    href="/terms"
                     className="underline underline-offset-[4px] decoration-chalk/30 transition-colors hover:text-chalk/70 hover:decoration-chalk/60"
                   >
                     More information
