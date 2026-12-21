@@ -2,6 +2,11 @@ export type ProductDetail = {
   label: string;
   body: string;
   image: string;
+  // Optional silent autoplay video for the detail tile. When set, the card
+  // renders a muted <video> in place of the still, with `image` used as the
+  // poster so first paint is instant while the mp4 loads. Encode
+  // 540p/no-audio/+faststart.
+  video?: string;
 };
 
 // The "Inspiration" editorial block — a full-bleed in-situ shot followed by
@@ -47,6 +52,10 @@ export type Product = {
   // +faststart (same recipe as the home + Luxe Atelier hero mp4s).
   lifestyleVideo?: string;
   inspiration?: ProductInspiration;
+  // Pieces currently available in the atelier. Seeded by hand per product
+  // for now; the admin panel will own this field when the backend lands.
+  // Undefined = unknown (UI hides the availability line gracefully).
+  stock?: number;
 };
 
 // URL slug for a product's category page. Kept in sync with the CATEGORIES
@@ -101,6 +110,7 @@ export function getRelatedProducts(current: Product, limit = 3): Product[] {
 export const PRODUCTS: Product[] = [
   {
     handle: "sculpture-monogramme",
+    stock: 2,
     name: "Sculpture — Monogramme",
     category: "Sculptures",
     description:
@@ -160,6 +170,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-couronne",
+    stock: 1,
     name: "Sculpture — Couronne",
     category: "Sculptures",
     description:
@@ -214,6 +225,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-silhouette",
+    stock: 3,
     name: "Sculpture — Silhouette",
     category: "Sculptures",
     description:
@@ -264,6 +276,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-feline",
+    stock: 2,
     name: "Sculpture — Féline",
     category: "Sculptures",
     description:
@@ -325,6 +338,7 @@ export const PRODUCTS: Product[] = [
 
   {
     handle: "sculpture-ardor",
+    stock: 3,
     name: "Sculpture — Ardor",
     category: "Sculptures",
     description:
@@ -332,7 +346,7 @@ export const PRODUCTS: Product[] = [
     price: { inr: 96000, usd: 1180 },
     image: "/images/sculptures/Ardor/Ardor-first.webp",
     aspect: "portrait",
-    material: "Metal, textured bronze finish",
+    material: "Cast metal with a textured bronze finish. Weight: 1.49 kg / 3.3 lb.",
     body:
       "Defined by its richly textured surface and sculptural weight, the piece captures the bull's muscularity with striking depth. Sweeping horns, a lowered stance and pronounced contours heighten its sense of movement, while the nuanced bronze finish accentuates the character of the piece.",
     gallery: [
@@ -344,10 +358,11 @@ export const PRODUCTS: Product[] = [
     ],
     details: [
       {
-        label: "Material",
+        label: "The Piece",
         body:
-          "Cast metal with a textured bronze finish. Weight: 1.49 kg / 3.3 lb.",
-        image: "/images/materials/metal.png"
+          "A study in silhouette and surface. Light pools in the bronze, catches on the sculpted contours and spills across the lowered flank — the character of the piece shifting with every angle you approach it from.",
+        image: "/images/sculptures/Ardor/Ardor-poster.jpg",
+        video: "/images/sculptures/Ardor/Ardor.mp4"
       },
       {
         label: "Craft",
@@ -383,6 +398,7 @@ export const PRODUCTS: Product[] = [
 
   {
     handle: "sculpture-cadence",
+    stock: 4,
     name: "Sculpture — Cadence",
     category: "Sculptures",
     description:
@@ -444,6 +460,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "vase-auren",
+    stock: 5,
     name: "Vase — Auren",
     category: "Vases",
     description:
@@ -500,6 +517,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "vase-rivage",
+    stock: 4,
     name: "Vase — Rivage",
     category: "Vases",
     description:
@@ -556,6 +574,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "vase-onde",
+    stock: 6,
     name: "Vase — Onde",
     category: "Vases",
     description:
@@ -613,6 +632,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-Rein",
+    stock: 2,
     name: "Sculpture — Rein",
     category: "Sculptures",
     description:
@@ -672,6 +692,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-majeste",
+    stock: 2,
     name: "Sculpture — Majesté",
     category: "Sculptures",
     description:
@@ -728,6 +749,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "vase-Obre",
+    stock: 7,
     name: "Vase — Obre",
     category: "Vases",
     description:
@@ -783,6 +805,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "vase-seve",
+    stock: 5,
     name: "Vase — Sève",
     category: "Vases",
     description:
@@ -840,6 +863,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "vase-fauve",
+    stock: 6,
     name: "Vase — Fauve",
     category: "Vases",
     description:
@@ -895,6 +919,7 @@ export const PRODUCTS: Product[] = [
 
   {
     handle: "sculpture-sillage",
+    stock: 3,
     name: "Sculpture — Sillage",
     category: "Sculptures",
     description:
@@ -952,6 +977,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-vestige",
+    stock: 2,
     name: "Sculpture — Vestige",
     category: "Sculptures",
     description:
@@ -1009,6 +1035,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "object-enigme",
+    stock: 4,
     name: "Objet — Énigme",
     category: "Sculptures",
     description:
@@ -1066,6 +1093,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-fougue",
+    stock: 3,
     name: "Sculpture — Fougue",
     category: "Sculptures",
     description:
@@ -1124,6 +1152,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-linconnu",
+    stock: 2,
     name: "Sculpture — L'Inconnu",
     category: "Sculptures",
     description:
@@ -1185,6 +1214,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-thalassa",
+    stock: 3,
     name: "Sculpture — Thalassa",
     category: "Sculptures",
     description:
@@ -1242,6 +1272,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sculpture-altesse",
+    stock: 2,
     name: "Sculpture — Altesse",
     category: "Sculptures",
     description:
@@ -1302,6 +1333,7 @@ export const PRODUCTS: Product[] = [
   {
     // Dimensions are estimated — confirm against finished piece before publishing.
     handle: "vase-elio",
+    stock: 5,
     name: "Vase — Elio",
     category: "Vases",
     description:

@@ -64,15 +64,29 @@ function DetailCard({
       }}
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-onyx">
-        <SafeImage
-          src={detail.image}
-          alt={detail.label}
-          fallbackSeed={seed}
-          fill
-          sizes="(min-width: 768px) 45vw, 100vw"
-          quality={72}
-          className="object-cover"
-        />
+        {detail.video ? (
+          <video
+            src={detail.video}
+            poster={detail.image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={detail.label}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <SafeImage
+            src={detail.image}
+            alt={detail.label}
+            fallbackSeed={seed}
+            fill
+            sizes="(min-width: 768px) 45vw, 100vw"
+            quality={72}
+            className="object-cover"
+          />
+        )}
       </div>
 
       <div className="mt-8">

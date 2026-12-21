@@ -51,8 +51,9 @@ export function ProductHero({ product, ref_ }: Props) {
 
   const { addToCart, openDrawer, toggleWishlist, isInWishlist } = useStore();
   const saved = isInWishlist(product.handle);
+  const [qty, setQty] = useState(1);
   const handleAddToBag = () => {
-    addToCart(product.handle, 1);
+    addToCart(product.handle, qty);
     openDrawer("cart");
   };
 
@@ -77,13 +78,13 @@ export function ProductHero({ product, ref_ }: Props) {
       {/* Top padding clears the fixed nav (h-20 main bar + top-5 pill panel
           on desktop). Without this the hero's first row of content sits
           behind the nav. Value matches the old design's `top-36` offset. */}
-      <div className="grid grid-cols-1 pt-24 md:pt-36 xl:grid-cols-12">
+      <div className="grid grid-cols-1 pt-24 md:pt-36 xl:grid-cols-12 xl:pl-24 2xl:pl-40">
         {/* ── DESKTOP THUMBNAIL COLUMN ────────────────────────────────────
             Kalki-style: narrow strip on the left with up/down chevrons
             that advance the selected image. Thumbnails hold a fixed
             portrait aspect and scroll vertically inside the column if
             there are more than fit; overflow bar is hidden. */}
-        <div className="hidden xl:col-span-1 xl:flex xl:h-[80svh] xl:flex-col xl:items-stretch xl:py-2 xl:pl-4 xl:pr-2">
+        <div className="hidden xl:col-span-1 xl:flex xl:h-[80svh] xl:w-40 xl:flex-col xl:items-stretch xl:justify-self-end xl:py-2 xl:pr-10">
           <button
             type="button"
             onClick={() => scrollThumbs(-1)}
@@ -151,7 +152,11 @@ export function ProductHero({ product, ref_ }: Props) {
             // excessive scroll.
             "md:mx-auto md:max-w-xl",
             // Desktop (xl+): side-by-side grid, square image capped at 520.
-            "xl:col-span-6 xl:aspect-square xl:max-w-[520px] xl:self-start xl:cursor-zoom-in"
+            // `xl:mx-0` overrides the tablet `md:mx-auto` so the image sits
+            // flush to the start of its col-span-6 cell — otherwise the
+            // centring leaves ~200px of dead air between the thumbnail
+            // strip and the main image on wide viewports.
+            "xl:col-span-5 xl:aspect-square xl:max-w-[520px] xl:self-start xl:mx-0 xl:cursor-zoom-in"
           )}
           onMouseEnter={() => setZooming(true)}
           onMouseLeave={() => setZooming(false)}
@@ -234,9 +239,14 @@ export function ProductHero({ product, ref_ }: Props) {
             sticky positioning — the hero is now a single-viewport section
             that scrolls with the page. Panel content is unchanged from
             the previous design. */}
-        <aside className="relative xl:col-span-5">
-          <div className="xl:flex xl:min-h-[80svh] xl:items-center">
-            <div className="w-full px-6 py-16 xl:px-14 xl:py-12">
+        <aside className="relative xl:col-span-6">
+          {/* Align content to the top of the panel (was `items-center`). Once
+              the hero copy grew — description + material spec on Ardor — the
+              centred layout pushed the primary "Add to bag" CTA below the
+              viewport on standard laptop heights. Top-aligning lets content
+              flow down naturally; the CTA sits a short scroll away. */}
+          <div className="xl:flex xl:min-h-[80svh] xl:items-start">
+            <div className="w-full px-6 py-16 xl:pl-0 xl:pr-14 xl:py-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -244,8 +254,12 @@ export function ProductHero({ product, ref_ }: Props) {
                 // Tablet (md→xl range): widen the content a touch and
                 // horizontally centre it, so a stacked panel on a 1032px
                 // iPad doesn't sit pinned to the left of the viewport.
-                // Desktop (xl+): back to the left-aligned narrow column.
-                className="max-w-sm md:mx-auto md:max-w-md xl:mx-0 xl:max-w-sm"
+                // Desktop (xl+): stretch to `max-w-xl` (576px) so the
+                // description wraps into ~4 lines instead of 7, pulling
+                // "Add to bag" above the fold on standard laptop
+                // viewports. Fits comfortably in the widened col-span-6
+                // aside; line length (~75ch) still reads editorially.
+                className="max-w-sm md:mx-auto md:max-w-md xl:mx-0 xl:max-w-xl"
               >
                 <h1
                   id="product-heading"
@@ -279,9 +293,24 @@ export function ProductHero({ product, ref_ }: Props) {
                   </p>
                 )}
 
+                {/* Material spec row — finish + weight read alongside the
+                    hero copy. Pulls from `product.material` so the detail
+                    grid tile below can carry its own product-focused
+                    caption (the grid tile is now a video of the piece). */}
+                {product.handle === "sculpture-ardor" && product.material && (
+                  <div className="mt-6 border-t border-chalk/15 pt-6">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-chalk">
+                      Material
+                    </p>
+                    <p className="mt-2 text-[12px] leading-[1.65] text-chalk/70">
+                      {product.material}
+                    </p>
+                  </div>
+                )}
+
                 <a
                   href="#product-info"
-                  className="mt-2 inline-block text-[12px] text-chalk/75 underline underline-offset-[5px] decoration-chalk/40 transition-colors hover:text-chalk hover:decoration-chalk/80"
+                  className="mt-4 inline-block text-[12px] text-chalk/75 underline underline-offset-[5px] decoration-chalk/40 transition-colors hover:text-chalk hover:decoration-chalk/80"
                 >
                   More details
                 </a>
@@ -290,23 +319,89 @@ export function ProductHero({ product, ref_ }: Props) {
                   Ref. {ref_}
                 </p>
 
-                <div className="mt-10 flex items-baseline gap-2">
-                  <p className="text-[14px] tracking-[0.01em] text-chalk">
+                <div className="mt-4">
+                  <p className="text-[20px] tracking-[0.01em] text-chalk">
                     ₹ {product.price.inr.toLocaleString("en-IN")}
                     <span className="text-chalk/50">*</span>
                   </p>
-                  <p className="text-[11px] text-chalk/45">
-                    Retail suggested price
+                  <p className="mt-2 text-[11px] text-chalk/40">
+                    *MRP (inclusive of all taxes).{" "}
+                    <a
+                      href="/terms"
+                      className="underline underline-offset-[4px] decoration-chalk/30 transition-colors hover:text-chalk/70 hover:decoration-chalk/60"
+                    >
+                      More information
+                    </a>
                   </p>
                 </div>
 
-                <div className="mt-10 flex w-full max-w-sm items-stretch gap-3">
+                {/* Availability line — pulled from `product.stock` on
+                    lib/content.ts. Hidden when stock is undefined (data
+                    not yet seeded for that piece). Dim editorial caption,
+                    no dot; "sold out" when stock is zero. When the
+                    backend lands, point this at live inventory rather
+                    than the hand-seeded field. */}
+                {typeof product.stock === "number" && (
+                  <p
+                    className="mt-8 text-[11px] uppercase tracking-[0.24em] text-chalk/50"
+                    aria-label={
+                      product.stock === 0
+                        ? "Sold out"
+                        : `${product.stock} pieces in stock`
+                    }
+                  >
+                    {product.stock === 0
+                      ? "Sold out"
+                      : `${product.stock} ${product.stock === 1 ? "piece" : "pieces"} in stock`}
+                  </p>
+                )}
+
+                {/* Quantity stepper — matches the cart-drawer treatment.
+                    Capped at 1–99 (or stock, whichever is lower); the
+                    stepper feeds `qty` into the `addToCart` call wired
+                    above. */}
+                <div className="mt-6 flex w-full items-stretch gap-3">
+                  <div className="inline-flex items-center border border-chalk/30">
+                    <button
+                      type="button"
+                      onClick={() => setQty((q) => Math.max(1, q - 1))}
+                      aria-label="Decrease quantity"
+                      className="flex h-full w-11 items-center justify-center text-[14px] text-chalk/70 transition-colors hover:text-chalk"
+                    >
+                      −
+                    </button>
+                    <span
+                      aria-live="polite"
+                      className="w-8 text-center text-[13px] tracking-[0.08em] text-chalk"
+                    >
+                      {qty}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setQty((q) =>
+                          Math.min(
+                            typeof product.stock === "number"
+                              ? Math.max(1, product.stock)
+                              : 99,
+                            q + 1
+                          )
+                        )
+                      }
+                      aria-label="Increase quantity"
+                      disabled={product.stock === 0}
+                      className="flex h-full w-11 items-center justify-center text-[14px] text-chalk/70 transition-colors hover:text-chalk disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-chalk/70"
+                    >
+                      +
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={handleAddToBag}
-                    className="flex-1 bg-chalk py-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-ink transition-opacity hover:opacity-90"
+                    disabled={product.stock === 0}
+                    className="flex-1 bg-chalk py-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    Add to bag
+                    {product.stock === 0 ? "Sold out" : "Add to bag"}
                   </button>
                   <button
                     type="button"
@@ -323,16 +418,6 @@ export function ProductHero({ product, ref_ }: Props) {
                     <HeartGlyph filled={saved} />
                   </button>
                 </div>
-
-                <p className="mt-8 text-[11px] text-chalk/40">
-                  *MRP (inclusive of all taxes).{" "}
-                  <a
-                    href="/terms"
-                    className="underline underline-offset-[4px] decoration-chalk/30 transition-colors hover:text-chalk/70 hover:decoration-chalk/60"
-                  >
-                    More information
-                  </a>
-                </p>
               </motion.div>
             </div>
           </div>
