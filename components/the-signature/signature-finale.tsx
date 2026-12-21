@@ -108,14 +108,13 @@ export function SignatureFinale() {
               lines from above. */}
           <motion.div
             style={{ opacity: bottomOpacity, y: bottomY }}
-            className="flex w-full max-w-xl flex-col items-center gap-7 self-start pt-10 text-center md:gap-10 md:pt-14"
+            className="flex w-full max-w-xl flex-col items-center self-start pt-10 text-center md:pt-12"
           >
-            <span aria-hidden className="block h-px w-14 bg-chalk/35 md:w-24" />
-            <p className="text-[11px] uppercase tracking-[0.5em] text-chalk md:text-[13px]">
-              Artistry · Intention · Legacy
-            </p>
-            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.3em] text-chalk/60 md:text-[12px]">
+            <p className="font-display text-[clamp(1rem,1.5vw,1.25rem)] font-semibold uppercase tracking-[0.18em] text-chalk">
               The Luxe Version
+            </p>
+            <p className="mt-4 text-[10px] uppercase tracking-[0.32em] text-chalk/55 md:text-[11px]">
+              Artistry · Intention · Legacy
             </p>
           </motion.div>
         </div>

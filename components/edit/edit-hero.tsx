@@ -53,7 +53,7 @@ export function EditHero() {
       className="relative overflow-hidden bg-ink text-chalk"
       aria-labelledby="edit-hero-heading"
     >
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1500px] flex-col px-6 pt-32 pb-20 md:px-14 md:pt-44 md:pb-24">
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1500px] flex-col px-6 pt-32 pb-20 md:px-14 md:pt-44 md:pb-24 xl:px-8 2xl:px-14">
         {/* ── Slide stage ─────────────────────────────────────────── */}
         <div className="relative flex flex-1 items-center">
           <AnimatePresence mode="wait">

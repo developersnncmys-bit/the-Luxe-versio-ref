@@ -86,7 +86,7 @@ export function LeCercleForm() {
       className="relative bg-ink text-chalk scroll-mt-24"
       aria-labelledby="le-cercle-form-heading"
     >
-      <div className="mx-auto max-w-[1400px] px-6 pt-20 pb-20 md:px-10 md:pt-[10rem] md:pb-28">
+      <div className="mx-auto max-w-[1400px] px-6 pt-16 pb-16 md:px-10 md:pt-28 md:pb-20">
         {/* Two-column layout mirroring Chanel's Contact Us page: the
             invitation text sits fixed on the left (pushed toward the page
             edge) while the form scrolls on the right. Collapses to a single
@@ -185,7 +185,7 @@ export function LeCercleForm() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col gap-14"
+              className="flex flex-col gap-9"
             >
               <h2
                 id="le-cercle-form-heading"
@@ -216,7 +216,7 @@ export function LeCercleForm() {
                 />
               </Field>
 
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-5">
                 <Field label="Country of residence" htmlFor="le-cercle-country">
                   <SelectInput
                     id="le-cercle-country"
@@ -240,11 +240,11 @@ export function LeCercleForm() {
               </div>
 
               {/* ── Association ────────────────────────────────────── */}
-              <fieldset className="flex flex-col gap-6">
-                <legend className="mb-2 text-[13px] font-medium tracking-[0.02em] text-chalk md:text-[14px]">
+              <fieldset className="flex flex-col gap-5">
+                <legend className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-chalk md:text-[11.5px]">
                   Your association with the world of design
                 </legend>
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-3.5">
                   {ASSOCIATIONS.map((option) => (
                     <RadioRow
                       key={option}
@@ -260,16 +260,16 @@ export function LeCercleForm() {
               </fieldset>
 
               {/* ── Affinities (multi-select) ──────────────────────── */}
-              <fieldset className="flex flex-col gap-6 border-t border-chalk/15 pt-14">
+              <fieldset className="flex flex-col gap-4 border-t border-chalk/15 pt-9">
                 <div>
-                  <legend className="text-[13px] font-medium tracking-[0.02em] text-chalk md:text-[14px]">
+                  <legend className="text-[11px] font-semibold uppercase tracking-[0.24em] text-chalk md:text-[11.5px]">
                     Discover your affinities
                   </legend>
-                  <p className="mt-3 text-[13px] leading-[1.7] text-chalk/65">
+                  <p className="mt-2 text-[13px] leading-[1.7] text-chalk/65">
                     Select the experiences that resonate with you.
                   </p>
                 </div>
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-3.5">
                   {AFFINITIES.map((option) => (
                     <CheckboxRow
                       key={option}
@@ -306,7 +306,7 @@ export function LeCercleForm() {
               />
 
               {/* ── Submit ────────────────────────────────────────── */}
-              <div className="mt-6 flex flex-col items-center gap-6">
+              <div className="mt-2 flex flex-col items-center gap-5">
                 <button
                   type="submit"
                   className="w-full border border-chalk px-10 py-5 text-[11px] font-semibold uppercase tracking-[0.32em] text-chalk transition-colors duration-500 ease-silk hover:bg-chalk hover:text-ink"
@@ -325,7 +325,7 @@ export function LeCercleForm() {
         </div>
 
         {/* Wordmark footer — always present under the split */}
-        <div className="mt-20 flex flex-col items-center border-t border-chalk/15 pt-16 text-center md:mt-28">
+        <div className="mt-14 flex flex-col items-center border-t border-chalk/15 pt-10 text-center md:mt-20 md:pt-12">
           <p className="font-display text-[clamp(1rem,1.5vw,1.25rem)] font-semibold uppercase tracking-[0.18em] text-chalk">
             The Luxe Version
           </p>
@@ -350,10 +350,10 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-2.5">
       <label
         htmlFor={htmlFor}
-        className="text-[13px] font-medium tracking-[0.02em] text-chalk md:text-[14px]"
+        className="text-[11px] font-semibold uppercase tracking-[0.24em] text-chalk md:text-[11.5px]"
       >
         {label}
       </label>

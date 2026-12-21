@@ -34,7 +34,7 @@ export function EditSection({
             area and squeezes columns to near-zero width. Hold at a tablet-
             safe gap through lg, promote to the wider editorial gap at xl+
             where the viewport can actually afford it. */}
-        <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-10 xl:gap-16">
+        <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-10 xl:gap-12 2xl:gap-16">
           {/* Text panel — sticky pin per section, positioned so the pinned
               block sits around the vertical centre of the viewport.
               Placement flips on `mirror` for editorial rhythm. */}

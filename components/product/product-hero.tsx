@@ -78,13 +78,13 @@ export function ProductHero({ product, ref_ }: Props) {
       {/* Top padding clears the fixed nav (h-20 main bar + top-5 pill panel
           on desktop). Without this the hero's first row of content sits
           behind the nav. Value matches the old design's `top-36` offset. */}
-      <div className="grid grid-cols-1 pt-24 md:pt-36 xl:grid-cols-12 xl:pl-24 2xl:pl-40">
+      <div className="grid grid-cols-1 pt-24 md:pt-36 xl:grid-cols-12 xl:pl-24 2xl:pl-32">
         {/* ── DESKTOP THUMBNAIL COLUMN ────────────────────────────────────
             Kalki-style: narrow strip on the left with up/down chevrons
             that advance the selected image. Thumbnails hold a fixed
             portrait aspect and scroll vertically inside the column if
             there are more than fit; overflow bar is hidden. */}
-        <div className="hidden xl:col-span-1 xl:flex xl:h-[80svh] xl:w-40 xl:flex-col xl:items-stretch xl:justify-self-end xl:py-2 xl:pr-10">
+        <div className="hidden xl:col-span-1 xl:flex xl:h-[80svh] xl:w-24 xl:flex-col xl:items-stretch xl:justify-self-end xl:py-2 xl:pr-4 2xl:w-28 2xl:pr-6">
           <button
             type="button"
             onClick={() => scrollThumbs(-1)}
@@ -151,12 +151,17 @@ export function ProductHero({ product, ref_ }: Props) {
             // hero, narrow enough to leave the info panel visible without
             // excessive scroll.
             "md:mx-auto md:max-w-xl",
-            // Desktop (xl+): side-by-side grid, square image capped at 520.
-            // `xl:mx-0` overrides the tablet `md:mx-auto` so the image sits
-            // flush to the start of its col-span-6 cell — otherwise the
-            // centring leaves ~200px of dead air between the thumbnail
-            // strip and the main image on wide viewports.
-            "xl:col-span-5 xl:aspect-square xl:max-w-[520px] xl:self-start xl:mx-0 xl:cursor-zoom-in"
+            // Desktop (xl+): image height matches the VISIBLE thumbnail
+            // band — i.e. the thumbnail column's `80svh` minus the
+            // chrome at its top and bottom (chevron buttons + padding:
+            // ~5rem total). Without this subtraction the image overshoots
+            // the bottom of the last visible thumbnail by ~80px.
+            // `aspect-auto` cancels the base `aspect-[4/5]` so the
+            // fixed height takes effect; image inside uses `object-cover`
+            // to fill cleanly.
+            // `xl:mx-0` overrides the tablet `md:mx-auto` so the image
+            // sits flush to the start of its grid cell.
+            "xl:col-span-4 xl:aspect-auto xl:h-[calc(80svh-5rem)] xl:mt-10 xl:max-w-[480px] 2xl:max-w-[520px] xl:self-start xl:mx-0 2xl:ml-auto xl:cursor-zoom-in"
           )}
           onMouseEnter={() => setZooming(true)}
           onMouseLeave={() => setZooming(false)}
@@ -239,14 +244,14 @@ export function ProductHero({ product, ref_ }: Props) {
             sticky positioning — the hero is now a single-viewport section
             that scrolls with the page. Panel content is unchanged from
             the previous design. */}
-        <aside className="relative xl:col-span-6">
+        <aside className="relative xl:col-span-7">
           {/* Align content to the top of the panel (was `items-center`). Once
               the hero copy grew — description + material spec on Ardor — the
               centred layout pushed the primary "Add to bag" CTA below the
               viewport on standard laptop heights. Top-aligning lets content
               flow down naturally; the CTA sits a short scroll away. */}
           <div className="xl:flex xl:min-h-[80svh] xl:items-start">
-            <div className="w-full px-6 py-16 xl:pl-0 xl:pr-14 xl:py-12">
+            <div className="w-full px-6 py-16 xl:pl-8 xl:pr-6 xl:py-12 2xl:pl-10 2xl:pr-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -254,12 +259,11 @@ export function ProductHero({ product, ref_ }: Props) {
                 // Tablet (md→xl range): widen the content a touch and
                 // horizontally centre it, so a stacked panel on a 1032px
                 // iPad doesn't sit pinned to the left of the viewport.
-                // Desktop (xl+): stretch to `max-w-xl` (576px) so the
-                // description wraps into ~4 lines instead of 7, pulling
-                // "Add to bag" above the fold on standard laptop
-                // viewports. Fits comfortably in the widened col-span-6
-                // aside; line length (~75ch) still reads editorially.
-                className="max-w-sm md:mx-auto md:max-w-md xl:mx-0 xl:max-w-xl"
+                // Desktop (xl 1280px): `max-w-md` keeps the aside from
+                // overflowing a MacBook-width viewport and crashing into
+                // the image. 2xl+ (1536px+) widens to `max-w-xl` for the
+                // more editorial line length on larger screens.
+                className="max-w-sm md:mx-auto md:max-w-md xl:mx-0 xl:max-w-sm 2xl:max-w-lg"
               >
                 <h1
                   id="product-heading"
@@ -293,20 +297,9 @@ export function ProductHero({ product, ref_ }: Props) {
                   </p>
                 )}
 
-                {/* Material spec row — finish + weight read alongside the
-                    hero copy. Pulls from `product.material` so the detail
-                    grid tile below can carry its own product-focused
-                    caption (the grid tile is now a video of the piece). */}
-                {product.handle === "sculpture-ardor" && product.material && (
-                  <div className="mt-6 border-t border-chalk/15 pt-6">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-chalk">
-                      Material
-                    </p>
-                    <p className="mt-2 text-[12px] leading-[1.65] text-chalk/70">
-                      {product.material}
-                    </p>
-                  </div>
-                )}
+                {/* Material spec moved to the "The Piece" tile in the
+                    details grid below — the hero now reads as pure prose +
+                    CTA, with spec living next to the product video. */}
 
                 <a
                   href="#product-info"

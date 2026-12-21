@@ -83,7 +83,7 @@ export function SignatureSlideshow({
 
       {/* ── BODY — image left + description right, OR centred body ── */}
       {showImage ? (
-        <div className="grid flex-1 grid-cols-1 items-center gap-10 px-16 pb-20 md:grid-cols-12 md:gap-14 md:px-24 md:pb-28 lg:px-32">
+        <div className="grid flex-1 grid-cols-1 items-center gap-10 px-16 pb-20 md:grid-cols-12 md:gap-14 md:px-24 md:pb-28 lg:px-32 xl:gap-10 xl:px-16 2xl:gap-14 2xl:px-24">
           <figure
             className={clsx(
               "relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden md:col-span-5",

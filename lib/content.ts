@@ -7,6 +7,10 @@ export type ProductDetail = {
   // poster so first paint is instant while the mp4 loads. Encode
   // 540p/no-audio/+faststart.
   video?: string;
+  // Optional fine-print spec line rendered beneath the body (material,
+  // weight, dimensions). Kept visually distinct so a dry spec doesn't
+  // collide tonally with evocative prose in the body paragraph.
+  spec?: string;
 };
 
 // The "Inspiration" editorial block — a full-bleed in-situ shot followed by
@@ -361,6 +365,7 @@ export const PRODUCTS: Product[] = [
         label: "The Piece",
         body:
           "A study in silhouette and surface. Light pools in the bronze, catches on the sculpted contours and spills across the lowered flank — the character of the piece shifting with every angle you approach it from.",
+        spec: "Cast metal · textured bronze finish · 1.49 kg / 3.3 lb",
         image: "/images/sculptures/Ardor/Ardor-poster.jpg",
         video: "/images/sculptures/Ardor/Ardor.mp4"
       },

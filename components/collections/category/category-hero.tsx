@@ -115,7 +115,7 @@ export function CategoryHero({
 
         <div
           className={clsx(
-            "relative z-10 flex min-h-[100svh] md:min-h-[90svh] px-6 md:px-14 xl:px-20",
+            "relative z-10 flex min-h-[100svh] md:min-h-[90svh] px-6 md:px-14 xl:px-12 2xl:px-20",
             textAnchor === "top"
               ? // Top-anchored: cluster sits in the upper portion of the hero,
                 // but still well below the fixed nav (wordmark + sublinks +

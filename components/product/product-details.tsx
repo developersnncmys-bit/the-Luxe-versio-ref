@@ -96,6 +96,11 @@ function DetailCard({
         <p className="mt-5 max-w-md text-[13px] leading-[1.75] text-chalk/75">
           {detail.body}
         </p>
+        {detail.spec && (
+          <p className="mt-5 max-w-md text-[10px] uppercase tracking-[0.22em] text-chalk/45">
+            {detail.spec}
+          </p>
+        )}
       </div>
     </motion.article>
   );
