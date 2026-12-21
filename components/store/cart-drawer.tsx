@@ -25,53 +25,53 @@ export function CartDrawer() {
       open={open}
       onClose={closeDrawer}
       title="Shopping Bag"
-      tone="light"
+      tone="dark"
       footer={
         !isEmpty ? (
           <div className="px-6 py-6 md:px-8">
             <div className="mb-5 flex items-baseline justify-between">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-ink/70">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-chalk/70">
                 Subtotal
               </p>
-              <p className="text-[15px] tracking-[0.02em] text-ink">
+              <p className="text-[15px] tracking-[0.02em] text-chalk">
                 ₹ {cartSubtotal.toLocaleString("en-IN")}
-                <span className="text-ink/50">*</span>
+                <span className="text-chalk/50">*</span>
               </p>
             </div>
             <Link
               href="/cart"
               onClick={closeDrawer}
-              className="block w-full bg-ink py-4 text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-chalk transition-opacity hover:opacity-90"
+              className="block w-full bg-chalk py-4 text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-ink transition-opacity hover:opacity-90"
             >
               Review bag & checkout
             </Link>
             <button
               type="button"
               onClick={closeDrawer}
-              className="mt-4 w-full border border-ink/30 py-4 text-[11px] uppercase tracking-[0.28em] text-ink transition-colors hover:border-ink"
+              className="mt-4 w-full border border-chalk/30 py-4 text-[11px] uppercase tracking-[0.28em] text-chalk transition-colors hover:border-chalk"
             >
               Continue shopping
             </button>
 
             {/* Need help — advisor contact block, Chanel-style. Compact so the
                 drawer footer doesn't dominate the viewport on short screens. */}
-            <div className="mt-6 border-t border-ink/10 pt-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-ink">
+            <div className="mt-6 border-t border-chalk/10 pt-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-chalk">
                 Need help?
               </p>
-              <p className="mt-3 text-[12px] leading-[1.65] text-ink/70">
+              <p className="mt-3 text-[12px] leading-[1.65] text-chalk/70">
                 Our advisors are available to answer all your questions.
               </p>
               <Link
                 href="/faq"
                 onClick={closeDrawer}
-                className="mt-3 inline-block text-[11px] uppercase tracking-[0.28em] text-ink underline underline-offset-[6px] decoration-ink/40 transition-colors hover:decoration-ink"
+                className="mt-3 inline-block text-[11px] uppercase tracking-[0.28em] text-chalk underline underline-offset-[6px] decoration-chalk/40 transition-colors hover:decoration-chalk"
               >
                 Client care
               </Link>
             </div>
 
-            <p className="mt-5 text-[10px] uppercase tracking-[0.24em] text-ink/50">
+            <p className="mt-5 text-[10px] uppercase tracking-[0.24em] text-chalk/50">
               *MRP inclusive of all taxes. Shipping and duties calculated at
               checkout.
             </p>
@@ -81,22 +81,22 @@ export function CartDrawer() {
     >
       {isEmpty ? (
         <div className="flex h-full flex-col items-center justify-center px-8 py-16 text-center">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-ink/55">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-chalk/55">
             Your bag is empty
           </p>
-          <p className="mt-6 max-w-[24ch] text-[13px] leading-[1.7] text-ink/70">
+          <p className="mt-6 max-w-[24ch] text-[13px] leading-[1.7] text-chalk/70">
             Add a piece from the collection and it will be held here for you.
           </p>
           <Link
             href="/collections#catalog"
             onClick={closeDrawer}
-            className="mt-10 text-[11px] uppercase tracking-[0.28em] text-ink underline underline-offset-[6px] decoration-ink/50 transition-colors hover:decoration-ink"
+            className="mt-10 text-[11px] uppercase tracking-[0.28em] text-chalk underline underline-offset-[6px] decoration-chalk/50 transition-colors hover:decoration-chalk"
           >
             Browse the collection
           </Link>
         </div>
       ) : (
-        <ul className="divide-y divide-ink/10">
+        <ul className="divide-y divide-chalk/10">
           {cart.map((item) => {
             const product = productByHandle(item.handle);
             if (!product) return null;
@@ -106,7 +106,7 @@ export function CartDrawer() {
                 <Link
                   href={productHref(product)}
                   onClick={closeDrawer}
-                  className="relative h-24 w-20 shrink-0 overflow-hidden bg-ink/5"
+                  className="relative h-24 w-20 shrink-0 overflow-hidden bg-chalk/5"
                 >
                   <SafeImage
                     src={product.image}
@@ -122,7 +122,7 @@ export function CartDrawer() {
                     <Link
                       href={productHref(product)}
                       onClick={closeDrawer}
-                      className="min-w-0 flex-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-ink/70"
+                      className="min-w-0 flex-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-chalk transition-colors hover:text-chalk/70"
                     >
                       {product.name}
                     </Link>
@@ -130,7 +130,7 @@ export function CartDrawer() {
                       type="button"
                       onClick={() => removeFromCart(item.handle)}
                       aria-label={`Remove ${product.name}`}
-                      className="shrink-0 text-ink/50 transition-colors hover:text-ink"
+                      className="shrink-0 text-chalk/50 transition-colors hover:text-chalk"
                     >
                       <svg
                         width="12"
@@ -148,24 +148,24 @@ export function CartDrawer() {
                     </button>
                   </div>
                   {product.material && (
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink/50">
+                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-chalk/50">
                       {product.material}
                     </p>
                   )}
 
                   <div className="mt-4 flex items-end justify-between">
-                    <div className="inline-flex items-center border border-ink/20">
+                    <div className="inline-flex items-center border border-chalk/20">
                       <button
                         type="button"
                         onClick={() =>
                           updateCartQty(item.handle, item.qty - 1)
                         }
                         aria-label="Decrease quantity"
-                        className="flex h-7 w-7 items-center justify-center text-ink/70 transition-colors hover:text-ink"
+                        className="flex h-7 w-7 items-center justify-center text-chalk/70 transition-colors hover:text-chalk"
                       >
                         −
                       </button>
-                      <span className="w-7 text-center text-[12px] tracking-[0.08em] text-ink">
+                      <span className="w-7 text-center text-[12px] tracking-[0.08em] text-chalk">
                         {item.qty}
                       </span>
                       <button
@@ -174,12 +174,12 @@ export function CartDrawer() {
                           updateCartQty(item.handle, item.qty + 1)
                         }
                         aria-label="Increase quantity"
-                        className="flex h-7 w-7 items-center justify-center text-ink/70 transition-colors hover:text-ink"
+                        className="flex h-7 w-7 items-center justify-center text-chalk/70 transition-colors hover:text-chalk"
                       >
                         +
                       </button>
                     </div>
-                    <p className="text-[13px] tracking-[0.02em] text-ink">
+                    <p className="text-[13px] tracking-[0.02em] text-chalk">
                       ₹ {lineTotal.toLocaleString("en-IN")}
                     </p>
                   </div>

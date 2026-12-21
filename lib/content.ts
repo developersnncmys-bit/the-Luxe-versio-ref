@@ -328,7 +328,7 @@ export const PRODUCTS: Product[] = [
     name: "Sculpture — Ardor",
     category: "Sculptures",
     description:
-      "A rare sculpture captures strength and momentum. Its sweeping horns and grounded stance convey an unmistakable sense of power and resolve.",
+      "A rare sculpture captures strength and momentum — sweeping horns, a lowered stance, an unmistakable sense of power held just before release. Cast in metal and hand-finished in a textured bronze patina, the piece reads differently under every light: matte depth by day, catching fire by lamplight. A quiet anchor for a mantel, a console, or any corner that calls for presence without display.",
     price: { inr: 96000, usd: 1180 },
     image: "/images/sculptures/Ardor/Ardor-first.webp",
     aspect: "portrait",
@@ -336,8 +336,8 @@ export const PRODUCTS: Product[] = [
     body:
       "Defined by its richly textured surface and sculptural weight, the piece captures the bull's muscularity with striking depth. Sweeping horns, a lowered stance and pronounced contours heighten its sense of movement, while the nuanced bronze finish accentuates the character of the piece.",
     gallery: [
-      "/images/sculptures/Ardor/Ardor2.webp",
-       "/images/sculptures/Ardor/Ardor1.webp",
+      "/images/sculptures/Ardor/ard1.png",
+       "/images/sculptures/Ardor/ard2.png",
       "/images/sculptures/Ardor/Ardor3.webp",
       "/images/sculptures/Ardor/Ardor5.webp",
       "/images/sculptures/Ardor/Ardor0.webp"

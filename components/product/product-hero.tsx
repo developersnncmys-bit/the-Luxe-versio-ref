@@ -256,7 +256,11 @@ export function ProductHero({ product, ref_ }: Props) {
 
                 <div className="mt-5 h-px w-52 bg-chalk/40" aria-hidden />
 
-                {product.material && (
+                {/* Material one-liner — suppressed on products that render
+                    the hero-level description below, since that copy
+                    already weaves the material into the prose and the
+                    standalone line reads as a redundant spec row. */}
+                {product.material && product.handle !== "sculpture-ardor" && (
                   <p className="mt-6 text-[13px] leading-[1.55] text-chalk/85">
                     {product.material}
                   </p>
