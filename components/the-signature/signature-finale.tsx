@@ -93,9 +93,9 @@ export function SignatureFinale() {
             <Image
               src="/icon.png"
               alt="The signature emblem of The Luxe Version"
-              width={160}
-              height={160}
-              className="h-[clamp(76px,8.75vw,120px)] w-auto shrink-0 object-contain opacity-90"
+              width={240}
+              height={240}
+              className="h-[clamp(120px,13vw,200px)] w-auto shrink-0 object-contain opacity-90"
             />
           </motion.div>
 

@@ -23,7 +23,7 @@ const CHAPTER_ONE: SlideshowBeat[] = [
   {
     body:
       "An intrinsic element of the original identity of THE LUXE VERSION, the X finds an independent expression as the signature emblem of the House.",
-    image: "/The-signature/hero2.png",
+    image: "/grey-icon.png",
     imageSeed: "signature-x-1",
     imageAlt: "The X emblem — the signature mark of the House"
   },
